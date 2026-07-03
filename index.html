@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GARASI | Marketplace Mobil Bekas Terintegrasi</title>
+  <meta name="description" content="GARASI adalah marketplace mobil bekas terintegrasi dengan Sinarmas Multifinance untuk cari unit, bandingkan mobil, test drive, simulasi kredit, dan pengajuan pembiayaan." />
+  <meta name="theme-color" content="#b00008" />
+  <link rel="icon" href="assets/img/logo-garasi-vector.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <a class="skip-link" href="#mainContent">Lewati ke konten</a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="container header-top">
+        <a href="#home" class="brand-link" data-nav="home" aria-label="GARASI Home">
+          <img src="assets/img/logo-garasi-vector.svg" alt="GARASI" />
+        </a>
+
+        <form class="searchbar" id="searchForm" role="search" autocomplete="off">
+          <span class="searchbar-icon" aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Cari mobil impianmu, contoh: Fortuner, Avanza, Sigra" aria-label="Cari mobil" />
+          <button type="submit" aria-label="Cari">Cari</button>
+        </form>
+
+        <div class="header-actions">
+          <div class="member-logo" aria-label="member of Sinarmas Multifinance">
+            <span>member of</span>
+            <img src="assets/img/logo-sinarmas.png" alt="Sinarmas Multifinance" />
+          </div>
+          <button type="button" class="icon-button" id="openFavorite" aria-label="Mobil favorit">♡</button>
+          <div class="auth-actions" id="guestActions">
+            <button type="button" class="btn btn-outline btn-sm" data-auth="register">Daftar</button>
+            <button type="button" class="btn btn-primary btn-sm" data-auth="login">Masuk</button>
+          </div>
+          <button type="button" class="profile-button hidden" id="profileButton" aria-expanded="false">
+            <span class="avatar">T</span>
+            <span>Timothy A.P</span>
+          </button>
+          <button type="button" class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+        </div>
+      </div>
+
+      <div class="container nav-wrapper" id="navWrapper">
+        <nav class="main-nav" aria-label="Navigasi utama">
+          <a href="#catalog" data-nav="catalog">Mobil Bekas</a>
+          <a href="#catalog" data-nav="catalog" data-preset="new">Mobil Baru</a>
+          <a href="#account" data-nav="account" data-account-tab="favorites">Mobil Favorit</a>
+          <a href="#compare" data-nav="compare">Bandingkan Mobil</a>
+          <a href="#home" data-scroll-target="articles">Artikel</a>
+          <a href="#home" data-scroll-target="dealers">Dealer Rekanan</a>
+          <a href="#home" data-scroll-target="about">Tentang Kami</a>
+        </nav>
+        <div class="call-center">☎ Call Center: 0812-7319-827</div>
+      </div>
+    </header>
+
+    <aside class="profile-menu" id="profileMenu" aria-label="Menu profil">
+      <div class="profile-menu__head">
+        <span class="avatar avatar-lg">T</span>
+        <div>
+          <strong>Timothy Apriandy Putra</strong>
+          <small>timothy.apriandy@gmail.com</small>
+        </div>
+      </div>
+      <button type="button" data-nav="account" data-account-tab="profile">Akun Saya</button>
+      <button type="button" data-nav="account" data-account-tab="favorites">Mobil Favorit</button>
+      <button type="button" data-nav="account" data-account-tab="testdrive">Jadwal Test Drive</button>
+      <button type="button" data-nav="account" data-account-tab="submitted">Mobil Diajukan</button>
+      <button type="button" data-nav="account" data-account-tab="help">Pusat Bantuan</button>
+      <button type="button" class="danger" id="logoutButton">Keluar</button>
+    </aside>
+
+    <main id="mainContent" class="page-stage" tabindex="-1">
+      <section id="view-home" class="view is-active" data-view="home"></section>
+      <section id="view-catalog" class="view" data-view="catalog"></section>
+      <section id="view-detail" class="view" data-view="detail"></section>
+      <section id="view-testdrive" class="view" data-view="testdrive"></section>
+      <section id="view-application" class="view" data-view="application"></section>
+      <section id="view-dealer" class="view" data-view="dealer"></section>
+      <section id="view-compare" class="view" data-view="compare"></section>
+      <section id="view-account" class="view" data-view="account"></section>
+    </main>
+
+    <section class="compare-dock hidden" id="compareDock" aria-live="polite"></section>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <img src="assets/img/logo-garasi-white.png" alt="GARASI" />
+          <p><strong>GARASI</strong> merupakan marketplace mobil bekas terintegrasi dari <strong>Sinarmas Multifinance</strong> dengan layanan pencarian unit, inspeksi, test drive, simulasi kredit, dan pengajuan pembiayaan.</p>
+        </div>
+        <div>
+          <h3>Jelajahi</h3>
+          <a href="#catalog" data-nav="catalog">Mobil Bekas</a>
+          <a href="#catalog" data-nav="catalog">Mobil Baru</a>
+          <a href="#compare" data-nav="compare">Bandingkan Mobil</a>
+          <a href="#account" data-nav="account" data-account-tab="favorites">Mobil Favorit</a>
+        </div>
+        <div>
+          <h3>Tentang Kami</h3>
+          <a href="#home" data-scroll-target="about">Tentang GARASI</a>
+          <a href="#home" data-scroll-target="howto">Cara Beli Mobil</a>
+          <a href="#home" data-scroll-target="articles">Artikel Otomotif</a>
+          <a href="#home" data-scroll-target="dealers">Dealer Rekanan</a>
+        </div>
+        <div>
+          <h3>Hubungi Kami</h3>
+          <p>✉ simasfin@gmail.co.id</p>
+          <p>☎ 021-3190 2888</p>
+          <p>⌖ Jl. Lombok No. 71, Menteng, Jakarta Pusat 10350</p>
+          <a class="whatsapp-cta" href="https://wa.me/628127319827" target="_blank" rel="noreferrer">💬 Tanya Kami</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="modalLayer" class="modal-layer hidden" aria-hidden="true"></div>
+  <div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+  <button type="button" class="back-to-top hidden" id="backToTop" aria-label="Kembali ke atas">↑</button>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
