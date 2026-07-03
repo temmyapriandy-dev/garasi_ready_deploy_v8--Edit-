@@ -15,14 +15,14 @@
     try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
   };
   const lsSet = (key, value) => localStorage.setItem(key, JSON.stringify(value));
-  const defaultFilters = () => ({ q: '', brand: '', location: '', trans: '', type: '', dealerType: '', minPrice: '', maxPrice: '', minYear: '', maxKm: '', maxMonthly: '', maxTdp: '', certified: false });
+  const defaultFilters = () => ({ q: '', brand: '', location: '', trans: '', type: '', dealerType: '', minPrice: '', maxPrice: '', minYear: '', maxYear: '', kmRanges: [], monthlyRanges: [], tdpRanges: [] });
 
   const cars = [
     { id: 'sigra-2024', brand: 'Toyota', model: 'Sigra G 1.0 A/T', title: 'Toyota Sigra G 1.0 A/T 2024', type: 'MPV', year: 2024, price: 150000000, loanPrice: 142000000, location: 'Bandung, Jawa Barat', km: 14390, trans: 'Automatic', fuel: 'Bensin', color: 'Putih', plate: 'Ganjil', stnk: 'September 2026', dealer: 'Handys Auto', dealerType: 'Garasi Dealer', image: 'assets/img/cars/toyota-sigra-white.jpg', certified: true, topDealer: true, seats: 7, engine: '1.0L', tdp: 62947368, monthly: 4350000, tenor: 48, warranty: '3 bulan mesin & transmisi', score: 94 },
-    { id: 'agya-2023', brand: 'Toyota', model: 'Agya G A/T', title: 'Toyota Agya G A/T 2023', type: 'City Car', year: 2023, price: 139000000, loanPrice: 132000000, location: 'Jakarta Selatan', km: 21500, trans: 'Automatic', fuel: 'Bensin', color: 'Silver', plate: 'Genap', stnk: 'Agustus 2026', dealer: 'AutoHigh', dealerType: 'Garasi Simasfin', image: 'assets/img/cars/toyota-agya-white.jpg', certified: true, topDealer: true, seats: 5, engine: '1.2L', tdp: 52000000, monthly: 3980000, tenor: 48, warranty: '3 bulan mesin & transmisi', score: 91 },
+    { id: 'agya-2023', brand: 'Toyota', model: 'Agya G A/T', title: 'Toyota Agya G A/T 2023', type: 'City Car', year: 2023, price: 139000000, loanPrice: 132000000, location: 'Jakarta Selatan', km: 21500, trans: 'Automatic', fuel: 'Bensin', color: 'Silver', plate: 'Genap', stnk: 'Agustus 2026', dealer: 'AutoHigh', dealerType: 'Garasi SimasFin', image: 'assets/img/cars/toyota-agya-white.jpg', certified: true, topDealer: true, seats: 5, engine: '1.2L', tdp: 52000000, monthly: 3980000, tenor: 48, warranty: '3 bulan mesin & transmisi', score: 91 },
     { id: 'brio-2022', brand: 'Honda', model: 'Brio E CVT', title: 'Honda Brio E CVT 2022', type: 'Hatchback', year: 2022, price: 166000000, loanPrice: 158000000, location: 'Tangerang Selatan', km: 33000, trans: 'Automatic', fuel: 'Bensin', color: 'Putih', plate: 'Ganjil', stnk: 'Juli 2026', dealer: 'Sinar Motor', dealerType: 'Garasi Dealer', image: 'assets/img/cars/honda-brio-white.jpg', certified: true, topDealer: false, seats: 5, engine: '1.2L', tdp: 58000000, monthly: 4620000, tenor: 48, warranty: '3 bulan mesin & transmisi', score: 90 },
     { id: 'ayla-2023', brand: 'Daihatsu', model: 'Ayla R A/T', title: 'Daihatsu Ayla R A/T 2023', type: 'City Car', year: 2023, price: 132000000, loanPrice: 126000000, location: 'Bekasi', km: 18900, trans: 'Automatic', fuel: 'Bensin', color: 'Merah', plate: 'Genap', stnk: 'Juni 2026', dealer: 'Nusantara Mobil', dealerType: 'Garasi Dealer', image: 'assets/img/cars/daihatsu-ayla-white.jpg', certified: false, topDealer: false, seats: 5, engine: '1.2L', tdp: 47000000, monthly: 3540000, tenor: 48, warranty: 'Dealer warranty', score: 87 },
-    { id: 'ertiga-2021', brand: 'Suzuki', model: 'Ertiga GX A/T', title: 'Suzuki Ertiga GX A/T 2021', type: 'MPV', year: 2021, price: 178000000, loanPrice: 170000000, location: 'Depok', km: 52000, trans: 'Automatic', fuel: 'Bensin', color: 'Abu-abu', plate: 'Ganjil', stnk: 'Oktober 2025', dealer: 'AutoHigh', dealerType: 'Garasi Simasfin', image: 'assets/img/cars/suzuki-ertiga-white.jpg', certified: true, topDealer: true, seats: 7, engine: '1.5L', tdp: 66000000, monthly: 5050000, tenor: 48, warranty: '3 bulan mesin & transmisi', score: 89 },
+    { id: 'ertiga-2021', brand: 'Suzuki', model: 'Ertiga GX A/T', title: 'Suzuki Ertiga GX A/T 2021', type: 'MPV', year: 2021, price: 178000000, loanPrice: 170000000, location: 'Depok', km: 52000, trans: 'Automatic', fuel: 'Bensin', color: 'Abu-abu', plate: 'Ganjil', stnk: 'Oktober 2025', dealer: 'AutoHigh', dealerType: 'Garasi SimasFin', image: 'assets/img/cars/suzuki-ertiga-white.jpg', certified: true, topDealer: true, seats: 7, engine: '1.5L', tdp: 66000000, monthly: 5050000, tenor: 48, warranty: '3 bulan mesin & transmisi', score: 89 },
     { id: 'xpander-2020', brand: 'Mitsubishi', model: 'Xpander Ultimate A/T', title: 'Mitsubishi Xpander Ultimate A/T 2020', type: 'MPV', year: 2020, price: 205000000, loanPrice: 195000000, location: 'Jakarta Timur', km: 61000, trans: 'Automatic', fuel: 'Bensin', color: 'Hitam', plate: 'Genap', stnk: 'Desember 2025', dealer: 'Handys Auto', dealerType: 'Garasi Dealer', image: 'assets/img/cars/mitsubishi-xpander-white.jpg', certified: true, topDealer: true, seats: 7, engine: '1.5L', tdp: 73000000, monthly: 5750000, tenor: 48, warranty: '3 bulan mesin & transmisi', score: 88 },
     { id: 'avanza-2022', brand: 'Toyota', model: 'Avanza G CVT', title: 'Toyota Avanza G CVT 2022', type: 'MPV', year: 2022, price: 208000000, loanPrice: 198000000, location: 'Bogor', km: 42000, trans: 'Automatic', fuel: 'Bensin', color: 'Putih', plate: 'Ganjil', stnk: 'Maret 2026', dealer: 'AutoHigh', dealerType: 'Garasi Dealer', image: 'assets/img/cars/toyota-avanza-white.jpg', certified: true, topDealer: false, seats: 7, engine: '1.5L', tdp: 76000000, monthly: 5850000, tenor: 48, warranty: '3 bulan mesin & transmisi', score: 92 },
     { id: 'mobilio-2019', brand: 'Honda', model: 'Mobilio RS CVT', title: 'Honda Mobilio RS CVT 2019', type: 'MPV', year: 2019, price: 168000000, loanPrice: 160000000, location: 'Jakarta Barat', km: 72000, trans: 'Automatic', fuel: 'Bensin', color: 'Putih', plate: 'Genap', stnk: 'Mei 2025', dealer: 'Sinar Motor', dealerType: 'Garasi Dealer', image: 'assets/img/cars/honda-mobilio-white.jpg', certified: false, topDealer: false, seats: 7, engine: '1.5L', tdp: 61000000, monthly: 4750000, tenor: 48, warranty: 'Dealer warranty', score: 84 }
@@ -34,6 +34,38 @@
     { name: 'Sinar Motor', location: 'BSD, Tangerang Selatan', phone: '0878-8800-4120', img: 'assets/img/dealers/dealer-sinar-motor.png', units: 31, rating: 4.7 },
     { name: 'Nusantara Mobil', location: 'Bekasi Barat', phone: '0812-7700-5510', img: 'assets/img/dealers/dealer-nusantara.png', units: 18, rating: 4.6 }
   ];
+
+  const filterRanges = {
+    km: [
+      { id: 'lt-10000', label: '< 10.000 km', max: 10000 },
+      { id: '10000-30000', label: '10.000 km - 30.000 km', min: 10000, max: 30000 },
+      { id: '30000-50000', label: '30.000 km - 50.000 km', min: 30000, max: 50000 },
+      { id: '50000-70000', label: '50.000 km - 70.000 km', min: 50000, max: 70000 },
+      { id: '70000-90000', label: '70.000 km - 90.000 km', min: 70000, max: 90000 },
+      { id: '90000-100000', label: '90.000 km - 100.000 km', min: 90000, max: 100000 },
+      { id: '110000-130000', label: '110.000 km - 130.000 km', min: 110000, max: 130000 },
+      { id: '130000-150000', label: '130.000 km - 150.000 km', min: 130000, max: 150000 },
+      { id: 'gt-150000', label: '> 150.000 km', min: 150000 }
+    ],
+    monthly: [
+      { id: 'lt-2000000', label: '< 2 juta', max: 2000000 },
+      { id: '2000000-3000000', label: '2 juta - 3 juta', min: 2000000, max: 3000000 },
+      { id: '3000000-4000000', label: '3 juta - 4 juta', min: 3000000, max: 4000000 },
+      { id: '4000000-5000000', label: '4 juta - 5 juta', min: 4000000, max: 5000000 },
+      { id: '5000000-6000000', label: '5 juta - 6 juta', min: 5000000, max: 6000000 },
+      { id: '7000000-8000000', label: '7 juta - 8 juta', min: 7000000, max: 8000000 },
+      { id: 'gt-8000000', label: '> 8 juta', min: 8000000 }
+    ],
+    tdp: [
+      { id: 'lt-10000000', label: '< 10 juta', max: 10000000 },
+      { id: '10000000-15000000', label: '10 juta - 15 juta', min: 10000000, max: 15000000 },
+      { id: '15000000-20000000', label: '15 juta - 20 juta', min: 15000000, max: 20000000 },
+      { id: '25000000-35000000', label: '25 juta - 35 juta', min: 25000000, max: 35000000 },
+      { id: '35000000-45000000', label: '35 juta - 45 juta', min: 35000000, max: 45000000 },
+      { id: '55000000-65000000', label: '55 juta - 65 juta', min: 55000000, max: 65000000 },
+      { id: 'gt-65000000', label: '> 65 juta', min: 65000000 }
+    ]
+  };
 
   const articles = [
     { title: 'Checklist Membeli Mobil Bekas Agar Tidak Salah Pilih', date: '25 Apr 2026', img: 'assets/img/articles/article-city-car.jpg', desc: 'Pahami kondisi bodi, mesin, dokumen, riwayat servis, dan estimasi cicilan sebelum membeli.' },
@@ -48,6 +80,7 @@
     accountTab: 'profile',
     galleryIndex: 0,
     catalogView: 'grid',
+    catalogMode: 'used',
     appStep: 1,
     selectedSchedule: null,
     user: lsGet('garasi_v4_user', { loggedIn: false, name: 'Timothy Apriandy Putra', email: 'timothy.apriandy@gmail.com', phone: '08123098231232', emailVerified: false, phoneVerified: true }),
@@ -55,7 +88,7 @@
     compare: lsGet('garasi_v4_compare', []),
     schedules: lsGet('garasi_v4_schedules', []),
     submissions: lsGet('garasi_v4_submissions', []),
-    filters: lsGet('garasi_v4_filters', defaultFilters()),
+    filters: normalizeFilters(lsGet('garasi_v4_filters', defaultFilters())),
     sort: lsGet('garasi_v4_sort', 'recommended'),
     finance: lsGet('garasi_v4_finance', { tdp: 62947368, tenor: 48, insurance: 'TLO' }),
     application: lsGet('garasi_v4_application', { name: '', phone: '', email: '', agreed: false })
@@ -122,7 +155,7 @@
     $('#searchForm').addEventListener('submit', event => {
       event.preventDefault();
       const q = $('#searchInput').value.trim();
-      resetCatalogState();
+      resetCatalogState('used');
       appState.filters.q = q;
       saveState();
       navigate('catalog');
@@ -142,13 +175,9 @@
         if (nav.dataset.nav === 'account' && !appState.user.loggedIn) {
           return openAuthModal('login', 'Silakan masuk terlebih dahulu untuk membuka menu Akun Saya.', () => navigate('account'));
         }
-        if (nav.dataset.nav === 'catalog' && appState.route !== 'catalog') {
-          resetCatalogState();
-        }
-        if (nav.dataset.preset === 'new') {
-          appState.filters.minYear = '2023';
-          appState.filters.certified = true;
-          saveState();
+        if (nav.dataset.nav === 'catalog') {
+          const catalogMode = nav.dataset.preset === 'new' ? 'new' : 'used';
+          if (appState.route !== 'catalog' || appState.catalogMode !== catalogMode) resetCatalogState(catalogMode);
         }
         navigate(nav.dataset.nav);
       }
@@ -217,32 +246,36 @@
     $$('.main-nav a').forEach(link => link.classList.toggle('is-active', link.dataset.nav === appState.route));
     $('#profileMenu .profile-menu__head strong').textContent = appState.user.name;
     $('#profileMenu .profile-menu__head small').textContent = appState.user.email;
+    $$('.main-nav a[data-nav="catalog"]').forEach(link => {
+      const linkMode = link.dataset.preset === 'new' ? 'new' : 'used';
+      link.classList.toggle('is-active', appState.route === 'catalog' && appState.catalogMode === linkMode);
+    });
   }
 
   function filteredCars() {
+    if (appState.catalogMode === 'new') return [];
     const f = appState.filters || {};
     let list = cars.filter(car => {
       const q = String(f.q || '').toLowerCase();
-      const matchesQuery = !q || [car.title, car.brand, car.model, car.location, car.dealer, car.type].join(' ').toLowerCase().includes(q);
+      const carProvince = provinceFromLocation(car.location);
+      const matchesQuery = !q || [car.title, car.brand, car.model, car.location, carProvince, car.dealer, car.type].join(' ').toLowerCase().includes(q);
       const minPrice = numberOnly(f.minPrice);
       const maxPrice = numberOnly(f.maxPrice);
-      const maxKm = numberOnly(f.maxKm);
-      const maxMonthly = numberOnly(f.maxMonthly);
-      const maxTdp = numberOnly(f.maxTdp);
       const monthly = calcMonthly(car, minTdp(car), 48);
+      const carMinTdp = minTdp(car);
       return matchesQuery &&
         (!f.brand || car.brand === f.brand) &&
-        (!f.location || car.location.toLowerCase().includes(String(f.location).toLowerCase())) &&
+        (!f.location || carProvince === f.location || car.location.toLowerCase().includes(String(f.location).toLowerCase())) &&
         (!f.trans || car.trans === f.trans) &&
         (!f.type || car.type === f.type) &&
         (!f.dealerType || car.dealerType === f.dealerType) &&
         (!minPrice || car.loanPrice >= minPrice) &&
         (!maxPrice || car.loanPrice <= maxPrice) &&
         (!f.minYear || car.year >= Number(f.minYear)) &&
-        (!maxKm || car.km <= maxKm) &&
-        (!maxMonthly || monthly <= maxMonthly) &&
-        (!maxTdp || minTdp(car) <= maxTdp) &&
-        (!f.certified || car.certified);
+        (!f.maxYear || car.year <= Number(f.maxYear)) &&
+        rangeMatches(car.km, f.kmRanges, filterRanges.km) &&
+        rangeMatches(monthly, f.monthlyRanges, filterRanges.monthly) &&
+        rangeMatches(carMinTdp, f.tdpRanges, filterRanges.tdp);
     });
     const sorters = {
       recommended: (a, b) => Number(b.topDealer) - Number(a.topDealer) || b.score - a.score,
@@ -266,6 +299,111 @@
     return Math.ceil(car.loanPrice * 0.28 / 1000) * 1000;
   }
 
+  function provinceFromLocation(locationValue = '') {
+    const value = String(locationValue || '').trim();
+    const lower = value.toLowerCase();
+    if (!value) return '';
+    if (lower.includes('jakarta')) return 'DKI Jakarta';
+    if (lower.includes('tangerang') || lower.includes('banten')) return 'Banten';
+    if (lower.includes('bandung') || lower.includes('bekasi') || lower.includes('bogor') || lower.includes('depok') || lower.includes('jawa barat')) return 'Jawa Barat';
+    return value.split(',').pop().trim() || value;
+  }
+
+  function cityFromLocation(locationValue = '') {
+    const value = String(locationValue || '').trim();
+    const lower = value.toLowerCase();
+    if (!value) return '';
+    if (lower.includes('jakarta')) return 'Jakarta';
+    if (lower.includes('tangerang')) return 'Tangerang';
+    return value.split(',')[0].trim() || value;
+  }
+
+  function locationOptions() {
+    return [...new Set(cars.map(car => cityFromLocation(car.location)).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'id-ID'));
+  }
+
+  function normalizeFilters(filters = {}) {
+    const normalized = { ...defaultFilters(), ...filters };
+    if (normalized.dealerType === 'Garasi Simasfin') normalized.dealerType = 'Garasi SimasFin';
+    delete normalized.certified;
+    delete normalized.minKm;
+    delete normalized.minMonthly;
+    delete normalized.minTdp;
+    delete normalized.maxKm;
+    delete normalized.maxMonthly;
+    delete normalized.maxTdp;
+    normalized.kmRanges = Array.isArray(normalized.kmRanges) ? normalized.kmRanges : [];
+    normalized.monthlyRanges = Array.isArray(normalized.monthlyRanges) ? normalized.monthlyRanges : [];
+    normalized.tdpRanges = Array.isArray(normalized.tdpRanges) ? normalized.tdpRanges : [];
+    return normalized;
+  }
+
+  function rangeMatches(value, selectedIds = [], options = []) {
+    if (!selectedIds.length) return true;
+    return selectedIds.some(id => {
+      const option = options.find(item => item.id === id);
+      if (!option) return false;
+      const aboveMin = option.min === undefined ? true : value >= option.min;
+      const belowMax = option.max === undefined ? true : value < option.max;
+      return aboveMin && belowMax;
+    });
+  }
+
+  function rangeChecklist({ title, name, options, selected = [] }) {
+    return `
+      <div class="filter-section filter-option-group">
+        <label class="filter-label">${title}</label>
+        <div class="filter-checkbox-list">
+          ${options.map(option => `<label><input type="checkbox" name="${name}" value="${option.id}" ${selected.includes(option.id) ? 'checked' : ''}><span>${option.label}</span></label>`).join('')}
+        </div>
+      </div>`;
+  }
+
+  function checkedValues(name) {
+    return $$(`input[name="${name}"]:checked`).map(input => input.value);
+  }
+
+  function rangeControl({ label, minId, maxId, minValue, maxValue, minLimit, maxLimit, step, prefix = '', suffix = '' }) {
+    const min = minValue || '';
+    const max = maxValue || '';
+    const rangeMin = numberOnly(min) || minLimit;
+    const rangeMax = numberOnly(max) || maxLimit;
+    const minDisplay = formatRangeInputValue(min, prefix);
+    const maxDisplay = formatRangeInputValue(max, prefix);
+    const minPlaceholder = formatRangeInputValue(minLimit, prefix) || 'Min';
+    const maxPlaceholder = formatRangeInputValue(maxLimit, prefix) || 'Max';
+    return `
+      <div class="filter-section">
+        <label class="filter-label">${label}</label>
+        <div class="range-fields">
+          <input id="${minId}" inputmode="numeric" value="${escapeHTML(minDisplay)}" placeholder="${escapeHTML(minPlaceholder)}">
+          <input id="${maxId}" inputmode="numeric" value="${escapeHTML(maxDisplay)}" placeholder="${escapeHTML(maxPlaceholder)}">
+        </div>
+        <div class="dual-range" data-min-input="${minId}" data-max-input="${maxId}" data-prefix="${prefix}" data-suffix="${suffix}">
+          <input type="range" min="${minLimit}" max="${maxLimit}" step="${step}" value="${rangeMin}" data-range-role="min">
+          <input type="range" min="${minLimit}" max="${maxLimit}" step="${step}" value="${rangeMax}" data-range-role="max">
+          <div class="range-caption"><span>${formatRangeLabel(rangeMin, prefix, suffix)}</span><span>${formatRangeLabel(rangeMax, prefix, suffix)}</span></div>
+        </div>
+      </div>`;
+  }
+
+  function formatRangeInputValue(value, prefix = '') {
+    if (value === '' || value === null || value === undefined) return '';
+    const number = numberOnly(value);
+    if (prefix.trim() !== 'Rp') return value || '';
+    return `Rp ${new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 }).format(number)}`;
+  }
+
+  function formatRangeLabel(value, prefix = '', suffix = '') {
+    const number = Number(value) || 0;
+    if (prefix.trim() === 'Rp') {
+      if (number >= 1000000000) return `Rp ${(number / 1000000000).toLocaleString('id-ID', { maximumFractionDigits: 1 })} M`;
+      if (number >= 1000000) return `Rp ${Math.round(number / 1000000).toLocaleString('id-ID')} jt`;
+      return `Rp ${new Intl.NumberFormat('id-ID').format(number)}`;
+    }
+    return `${new Intl.NumberFormat('id-ID').format(number)}${suffix}`;
+  }
+
   function carCard(car) {
     const favorite = appState.favorites.includes(car.id);
     const compare = appState.compare.includes(car.id);
@@ -283,6 +421,7 @@
         <div class="car-card__body">
           <h3>${car.title}</h3>
           <div class="meta-row"><span>${car.year}</span><span>${car.plate}</span><span>${car.trans}</span><span>${new Intl.NumberFormat('id-ID').format(car.km)} KM</span></div>
+          <div class="card-location">${provinceFromLocation(car.location)}</div>
           <div class="price">${rupiah(car.loanPrice)}</div>
           <div class="finance-box"><div><span>TDP mulai</span><b>${rupiah(minTdp(car))}</b></div><div><span>Angsuran</span><b>${rupiah(calcMonthly(car, minTdp(car), 48))}/bln</b></div></div>
           <div class="card-actions">
@@ -367,7 +506,7 @@
               <div class="quick-fields quick-fields--four">
                 <div class="field"><label>Merek</label><select id="quickBrand"><option value="">Semua Merek</option>${unique('brand').map(item => `<option>${item}</option>`).join('')}</select></div>
                 <div class="field"><label>Budget Maksimum</label><select id="quickBudget"><option value="">Semua Harga</option><option value="150000000">≤ Rp 150 Juta</option><option value="200000000">≤ Rp 200 Juta</option><option value="350000000">≤ Rp 350 Juta</option></select></div>
-                <div class="field"><label>Lokasi</label><select id="quickLocation"><option value="">Semua Lokasi</option>${['Jakarta','Bandung','Tangerang','Bekasi','Bogor','Depok'].map(l => `<option>${l}</option>`).join('')}</select></div>
+                <div class="field"><label>Lokasi</label><select id="quickLocation"><option value="">Semua Lokasi</option>${locationOptions().map(l => `<option>${l}</option>`).join('')}</select></div>
                 <div class="field"><label>Transmisi</label><select id="quickTrans"><option value="">Semua</option><option>Automatic</option><option>Manual</option></select></div>
               </div>
               <div class="quick-cta">
@@ -443,6 +582,7 @@
       };
       resetCatalogState();
       appState.filters = { ...appState.filters, ...quickFilters };
+      appState.catalogMode = 'used';
       saveState();
       navigate('catalog');
     });
@@ -456,28 +596,32 @@
   function renderCatalog() {
     const list = filteredCars();
     const view = $('#view-catalog');
+    const isNewCatalog = appState.catalogMode === 'new';
+    const catalogLabel = isNewCatalog ? 'Mobil Baru' : 'Mobil Bekas';
+    const yearOptions = unique('year').sort((a, b) => b - a);
+    const rangeLimits = {
+      price: { min: 0, max: Math.max(...cars.map(car => car.loanPrice)), step: 1000000 }
+    };
     view.innerHTML = `
       <div class="container catalog-page">
-        <div class="breadcrumb"><span>Beranda</span><span>›</span><strong>Mobil Bekas</strong></div>
-        <div class="catalog-hero"><div><h1>Mobil Bekas</h1><p>Temukan mobil bekas berkualitas dari dealer rekanan GARASI.</p></div><div class="badge badge-red">Mobil Bekas Berkualitas di GARASI aja</div></div>
+        <div class="breadcrumb"><span>Beranda</span><span>›</span><strong>${catalogLabel}</strong></div>
+        <div class="catalog-hero"><div><h1>${catalogLabel}</h1><p>${isNewCatalog ? 'Unit mobil baru belum tersedia di GARASI.' : 'Temukan mobil bekas berkualitas dari dealer rekanan GARASI.'}</p></div><div class="badge badge-red">${isNewCatalog ? 'Mobil Baru' : 'Mobil Bekas Berkualitas di GARASI aja'}</div></div>
         <button class="btn btn-outline filter-toggle" id="filterToggle">☰ Tampilkan Filter</button>
         <div class="catalog-layout">
           <aside class="filter-panel" id="filterPanel">
             <div class="filter-head"><div><h2>Cari Mobil Impian-Mu</h2><p>Atur preferensi unit secara cepat dan presisi.</p></div><span>Filter</span></div>
             <div class="filter-scroll">
-              <div class="filter-presets"><button type="button" data-filter-preset="certified">Terverifikasi</button><button type="button" data-filter-preset="budget">≤ Rp 150 Juta</button><button type="button" data-filter-preset="mpv">MPV</button></div>
-              <div class="field"><label>Kata kunci</label><input id="filterQ" value="${escapeHTML(appState.filters.q)}" placeholder="Sigra, Avanza, Fortuner"></div>
-              <div class="filter-section field"><label>Tipe Dealer</label><select id="filterDealerType"><option value="">Semua dealer</option><option ${appState.filters.dealerType === 'Garasi Dealer' ? 'selected' : ''}>Garasi Dealer</option><option ${appState.filters.dealerType === 'Garasi Simasfin' ? 'selected' : ''}>Garasi Simasfin</option></select></div>
-              <div class="filter-section field"><label>Merek</label><select id="filterBrand"><option value="">Semua merek</option>${unique('brand').map(b => `<option ${b === appState.filters.brand ? 'selected' : ''}>${b}</option>`).join('')}</select></div>
+              <div class="field"><label>Tipe Dealer</label><select id="filterDealerType"><option value="">Semua dealer</option><option ${appState.filters.dealerType === 'Garasi Dealer' ? 'selected' : ''}>Garasi Dealer</option><option ${appState.filters.dealerType === 'Garasi SimasFin' ? 'selected' : ''}>Garasi SimasFin</option></select></div>
+              <div class="filter-section field"><label>Kata Kunci</label><input id="filterQ" value="${escapeHTML(appState.filters.q)}" placeholder="Sigra, Avanza, Fortuner"></div>
+              <div class="filter-section field"><label>Lokasi</label><select id="filterLocation"><option value="">Semua lokasi</option>${locationOptions().map(l => `<option ${l === appState.filters.location ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+              ${rangeControl({ label: 'Rentang Harga', minId: 'filterMinPrice', maxId: 'filterMaxPrice', minValue: appState.filters.minPrice, maxValue: appState.filters.maxPrice, minLimit: rangeLimits.price.min, maxLimit: rangeLimits.price.max, step: rangeLimits.price.step, prefix: 'Rp ' })}
+              <div class="filter-section field"><label>Merek Mobil</label><select id="filterBrand"><option value="">Semua merek</option>${unique('brand').map(b => `<option ${b === appState.filters.brand ? 'selected' : ''}>${b}</option>`).join('')}</select></div>
               <div class="filter-section field"><label>Tipe Mobil</label><select id="filterType"><option value="">Semua tipe</option>${unique('type').map(t => `<option ${t === appState.filters.type ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
-              <div class="filter-section field"><label>Lokasi</label><select id="filterLocation"><option value="">Semua lokasi</option>${['Jakarta','Bandung','Tangerang','Bekasi','Bogor','Depok'].map(l => `<option ${l === appState.filters.location ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
-              <div class="filter-section"><label class="filter-label">Rentang Harga</label><div class="price-fields"><input id="filterMinPrice" value="${appState.filters.minPrice || ''}" placeholder="Min"><input id="filterMaxPrice" value="${appState.filters.maxPrice || ''}" placeholder="Max"></div></div>
-              <div class="filter-section field"><label>Tahun minimal</label><select id="filterYear"><option value="">Semua tahun</option>${[2024,2023,2022,2021,2020,2019].map(y => `<option value="${y}" ${String(y) === String(appState.filters.minYear) ? 'selected' : ''}>${y}</option>`).join('')}</select></div>
+              <div class="filter-section"><label class="filter-label">Tahun Minimal - Tahun Maksimal</label><div class="range-fields"><select id="filterMinYear"><option value="">Min</option>${yearOptions.map(y => `<option value="${y}" ${String(y) === String(appState.filters.minYear) ? 'selected' : ''}>${y}</option>`).join('')}</select><select id="filterMaxYear"><option value="">Max</option>${yearOptions.map(y => `<option value="${y}" ${String(y) === String(appState.filters.maxYear) ? 'selected' : ''}>${y}</option>`).join('')}</select></div></div>
               <div class="filter-section field"><label>Transmisi</label><select id="filterTrans"><option value="">Semua transmisi</option><option ${appState.filters.trans === 'Automatic' ? 'selected' : ''}>Automatic</option><option ${appState.filters.trans === 'Manual' ? 'selected' : ''}>Manual</option></select></div>
-              <div class="filter-section field"><label>Range Kilometer</label><select id="filterMaxKm"><option value="">Semua kilometer</option><option value="10000" ${appState.filters.maxKm === '10000' ? 'selected' : ''}>&lt; 10.000 KM</option><option value="30000" ${appState.filters.maxKm === '30000' ? 'selected' : ''}>&lt; 30.000 KM</option><option value="70000" ${appState.filters.maxKm === '70000' ? 'selected' : ''}>&lt; 70.000 KM</option><option value="100000" ${appState.filters.maxKm === '100000' ? 'selected' : ''}>&lt; 100.000 KM</option></select></div>
-              <div class="filter-section field"><label>Range Cicilan</label><select id="filterMaxMonthly"><option value="">Semua cicilan</option><option value="3000000" ${appState.filters.maxMonthly === '3000000' ? 'selected' : ''}>&lt; Rp 3 juta/bulan</option><option value="4000000" ${appState.filters.maxMonthly === '4000000' ? 'selected' : ''}>&lt; Rp 4 juta/bulan</option><option value="5000000" ${appState.filters.maxMonthly === '5000000' ? 'selected' : ''}>&lt; Rp 5 juta/bulan</option><option value="7000000" ${appState.filters.maxMonthly === '7000000' ? 'selected' : ''}>&lt; Rp 7 juta/bulan</option></select></div>
-              <div class="filter-section field"><label>Range Bayar Pertama (TDP)</label><select id="filterMaxTdp"><option value="">Semua TDP</option><option value="15000000" ${appState.filters.maxTdp === '15000000' ? 'selected' : ''}>&lt; Rp 15 juta</option><option value="35000000" ${appState.filters.maxTdp === '35000000' ? 'selected' : ''}>&lt; Rp 35 juta</option><option value="55000000" ${appState.filters.maxTdp === '55000000' ? 'selected' : ''}>&lt; Rp 55 juta</option><option value="80000000" ${appState.filters.maxTdp === '80000000' ? 'selected' : ''}>&lt; Rp 80 juta</option></select></div>
-              <div class="filter-section filter-checks"><label><input type="checkbox" id="filterCertified" ${appState.filters.certified ? 'checked' : ''}> Unit terinspeksi & terverifikasi</label></div>
+              ${rangeChecklist({ title: 'Range Kilometer', name: 'filterKmRanges', options: filterRanges.km, selected: appState.filters.kmRanges })}
+              ${rangeChecklist({ title: 'Range Cicilan', name: 'filterMonthlyRanges', options: filterRanges.monthly, selected: appState.filters.monthlyRanges })}
+              ${rangeChecklist({ title: 'Range Bayar Pertama (TDP)', name: 'filterTdpRanges', options: filterRanges.tdp, selected: appState.filters.tdpRanges })}
             </div>
             <div class="filter-actions"><button class="btn btn-muted" id="resetFilter">Reset</button><button class="btn btn-primary" id="applyFilter">Cari</button></div>
           </aside>
@@ -496,7 +640,7 @@
                 <div class="view-toggle"><button class="${appState.catalogView === 'grid' ? 'is-active' : ''}" id="gridView">▦</button><button class="${appState.catalogView === 'list' ? 'is-active' : ''}" id="listView">☷</button></div>
               </div>
             </div>
-            ${list.length ? `<div class="catalog-grid ${appState.catalogView === 'list' ? 'is-list' : ''}">${list.map(carCard).join('')}</div><div class="pagination"><button>‹</button><button class="is-active">1</button><button>2</button><button>3</button><button>›</button></div>` : `<div class="empty-state"><div><div class="empty-illustration">🔎</div><h3>Mobil tidak ditemukan</h3><p>Coba ubah filter atau reset pencarian.</p><button class="btn btn-primary" id="emptyReset">Reset Filter</button></div></div>`}
+            ${list.length ? `<div class="catalog-grid ${appState.catalogView === 'list' ? 'is-list' : ''}">${list.map(carCard).join('')}</div><div class="pagination"><button>‹</button><button class="is-active">1</button><button>2</button><button>3</button><button>›</button></div>` : `<div class="empty-state"><div><div class="empty-illustration">🔎</div><h3>Mobil tidak ditemukan</h3><p>${isNewCatalog ? 'Saat ini belum ada unit mobil baru yang tersedia.' : 'Coba ubah filter atau reset pencarian.'}</p>${isNewCatalog ? '' : '<button class="btn btn-primary" id="emptyReset">Reset Filter</button>'}</div></div>`}
           </main>
         </div>
       </div>`;
@@ -508,11 +652,9 @@
     $('#sortSelect').addEventListener('change', event => { appState.sort = event.target.value; saveState(); renderCatalog(); });
     $('#gridView').addEventListener('click', () => { appState.catalogView = 'grid'; renderCatalog(); });
     $('#listView').addEventListener('click', () => { appState.catalogView = 'list'; renderCatalog(); });
-    $$('[data-remove-filter]', view).forEach(button => button.addEventListener('click', () => { appState.filters[button.dataset.removeFilter] = button.dataset.removeFilter === 'certified' ? false : ''; saveState(); renderCatalog(); }));
-    $$('[data-filter-preset]', view).forEach(button => button.addEventListener('click', () => {
-      if (button.dataset.filterPreset === 'certified') appState.filters.certified = true;
-      if (button.dataset.filterPreset === 'budget') appState.filters.maxPrice = '150000000';
-      if (button.dataset.filterPreset === 'mpv') appState.filters.type = 'MPV';
+    bindRangeControls(view);
+    $$('[data-remove-filter]', view).forEach(button => button.addEventListener('click', () => {
+      appState.filters[button.dataset.removeFilter] = ['kmRanges', 'monthlyRanges', 'tdpRanges'].includes(button.dataset.removeFilter) ? [] : '';
       saveState();
       renderCatalog();
     }));
@@ -529,11 +671,11 @@
       dealerType: $('#filterDealerType').value,
       minPrice: $('#filterMinPrice').value,
       maxPrice: $('#filterMaxPrice').value,
-      minYear: $('#filterYear').value,
-      maxKm: $('#filterMaxKm').value,
-      maxMonthly: $('#filterMaxMonthly').value,
-      maxTdp: $('#filterMaxTdp').value,
-      certified: $('#filterCertified').checked
+      minYear: $('#filterMinYear').value,
+      maxYear: $('#filterMaxYear').value,
+      kmRanges: checkedValues('filterKmRanges'),
+      monthlyRanges: checkedValues('filterMonthlyRanges'),
+      tdpRanges: checkedValues('filterTdpRanges')
     };
     saveState();
     renderCatalog();
@@ -544,21 +686,84 @@
     renderCatalog();
   }
 
-  function resetCatalogState() {
+  function resetCatalogState(mode = appState.catalogMode || 'used') {
     appState.filters = defaultFilters();
     appState.sort = 'recommended';
+    appState.catalogMode = mode;
     saveState();
   }
 
   function activeFilterChips() {
-    const entries = Object.entries(appState.filters || {}).filter(([key, value]) => value && value !== false);
+    const entries = Object.entries(normalizeFilters(appState.filters || {})).filter(([key, value]) => Array.isArray(value) ? value.length : value && value !== false);
     if (!entries.length) return '<span class="hint">Belum ada filter aktif.</span>';
-    const labels = { q: 'Keyword', brand: 'Merek', location: 'Lokasi', trans: 'Transmisi', type: 'Tipe', dealerType: 'Dealer', minPrice: 'Harga Min', maxPrice: 'Harga Max', minYear: 'Tahun', maxKm: 'KM Max', maxMonthly: 'Cicilan Max', maxTdp: 'TDP Max', certified: 'Terinspeksi' };
-    return entries.map(([key, value]) => `<span class="chip">${labels[key] || key}: ${['minPrice','maxPrice','maxMonthly','maxTdp'].includes(key) ? rupiah(numberOnly(value)) : key === 'maxKm' ? `${new Intl.NumberFormat('id-ID').format(numberOnly(value))} KM` : value === true ? 'Ya' : value}<button type="button" data-remove-filter="${key}">×</button></span>`).join('');
+    const labels = { q: 'Keyword', brand: 'Merek', location: 'Lokasi', trans: 'Transmisi', type: 'Tipe', dealerType: 'Dealer', minPrice: 'Harga Min', maxPrice: 'Harga Max', minYear: 'Tahun Min', maxYear: 'Tahun Max', kmRanges: 'KM', monthlyRanges: 'Cicilan', tdpRanges: 'TDP' };
+    return entries.map(([key, value]) => {
+      const rangeMap = { kmRanges: filterRanges.km, monthlyRanges: filterRanges.monthly, tdpRanges: filterRanges.tdp };
+      const formatted = rangeMap[key]
+        ? value.map(id => rangeMap[key].find(option => option.id === id)?.label).filter(Boolean).join(', ')
+        : ['minPrice','maxPrice'].includes(key)
+        ? rupiah(numberOnly(value))
+        : value;
+      return `<span class="chip">${labels[key] || key}: ${formatted}<button type="button" data-remove-filter="${key}">×</button></span>`;
+    }).join('');
+  }
+
+  function bindRangeControls(root) {
+    $$('.dual-range', root).forEach(group => {
+      const minInput = $(`#${group.dataset.minInput}`, root);
+      const maxInput = $(`#${group.dataset.maxInput}`, root);
+      const minRange = $('[data-range-role="min"]', group);
+      const maxRange = $('[data-range-role="max"]', group);
+      const caption = $('.range-caption', group);
+      const prefix = group.dataset.prefix || '';
+      const suffix = group.dataset.suffix || '';
+      const format = value => formatRangeLabel(value, prefix, suffix);
+      const syncCaption = () => {
+        const minValue = Number(minRange.value);
+        const maxValue = Number(maxRange.value);
+        caption.innerHTML = `<span>${format(minValue)}</span><span>${format(maxValue)}</span>`;
+      };
+      const syncInput = event => {
+        if (Number(minRange.value) > Number(maxRange.value)) {
+          if (event.target === minRange) maxRange.value = minRange.value;
+          else minRange.value = maxRange.value;
+        }
+        minInput.value = formatRangeInputValue(minRange.value, prefix);
+        maxInput.value = formatRangeInputValue(maxRange.value, prefix);
+        syncCaption();
+      };
+      const syncRange = () => {
+        if (minInput.value) minRange.value = numberOnly(minInput.value);
+        if (maxInput.value) maxRange.value = numberOnly(maxInput.value);
+        if (Number(minRange.value) > Number(maxRange.value)) maxRange.value = minRange.value;
+        syncCaption();
+      };
+      const formatInput = event => {
+        const formatted = formatRangeInputValue(event.target.value, prefix);
+        event.target.value = formatted;
+        if (formatted) event.target.setSelectionRange(formatted.length, formatted.length);
+      };
+      minRange.addEventListener('input', syncInput);
+      maxRange.addEventListener('input', syncInput);
+      minInput.addEventListener('input', event => { syncRange(); formatInput(event); });
+      maxInput.addEventListener('input', event => { syncRange(); formatInput(event); });
+      minInput.addEventListener('blur', formatInput);
+      maxInput.addEventListener('blur', formatInput);
+      syncCaption();
+    });
   }
 
   function escapeHTML(value) {
     return String(value || '').replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[char]));
+  }
+
+  function whatsappUnitUrl(car) {
+    const message = `Halo, saya tertarik dengan salah satu unit kendaraan di GARASI dengan detail berikut:
+
+Nama Kendaraan: ${car.title}
+
+Mohon informasi mengenai ketersediaan unit saat ini serta persyaratan untuk pengajuan kreditnya. Terima kasih banyak.`;
+    return `https://wa.me/6287793577035?text=${encodeURIComponent(message)}`;
   }
 
   function renderDetail() {
@@ -612,7 +817,7 @@
               </div>
               <div class="detail-box">
                 <h2>Rekomendasi Lainnya Untuk Anda</h2>
-                <div class="recommend-row">${cars.filter(x => x.id !== car.id).slice(0, 4).map(carCard).join('')}</div>
+                <div class="recommend-row">${cars.filter(x => x.id !== car.id).slice(0, 3).map(carCard).join('')}</div>
               </div>
             </div>
           </div>
@@ -622,8 +827,9 @@
               <h1 class="detail-title">${car.title}</h1>
               <div class="detail-actions">
                 <button class="btn btn-outline" data-action="favorite" data-id="${car.id}">${appState.favorites.includes(car.id) ? '♥ Favorit' : '♡ Favorit'}</button>
-                <button class="btn btn-outline" id="shareCar">↗ Bagikan</button>
+                <button class="btn btn-outline" id="shareCar"><svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M13.2253 5.11211C13.2253 3.34877 14.6628 1.91798 16.4338 1.91798C16.8543 1.91685 17.2709 1.99858 17.6598 2.15851C18.0487 2.31844 18.4023 2.55343 18.7003 2.85006C18.9984 3.14669 19.235 3.49913 19.3968 3.88727C19.5586 4.2754 19.6424 4.6916 19.6432 5.11211C19.6432 6.8764 18.2057 8.30719 16.4338 8.30719C16.0089 8.3075 15.5881 8.22346 15.1959 8.05994C14.8038 7.89642 14.4479 7.65668 14.1491 7.35461L9.70723 10.3791C9.83071 10.9953 9.77005 11.6343 9.53281 12.2162L14.4031 15.4171C14.9769 14.9495 15.6946 14.6946 16.4347 14.6954C16.8552 14.6944 17.2718 14.7763 17.6607 14.9363C18.0495 15.0964 18.403 15.3315 18.701 15.6282C18.9989 15.9249 19.2355 16.2774 19.3972 16.6656C19.5589 17.0538 19.6425 17.47 19.6432 17.8905C19.6432 19.6539 18.2057 21.0846 16.4338 21.0846C16.0134 21.0857 15.5969 21.0038 15.2081 20.8438C14.8193 20.6839 14.4658 20.4488 14.1679 20.1522C13.8699 19.8556 13.6333 19.5032 13.4716 19.1151C13.3098 18.7271 13.2262 18.3109 13.2253 17.8905C13.2245 17.4426 13.3189 16.9997 13.5022 16.591L8.67031 13.418C8.08498 13.9265 7.33541 14.2059 6.56006 14.2048C6.13956 14.2058 5.72298 14.1239 5.33413 13.9639C4.94528 13.8038 4.59177 13.5687 4.29381 13.272C3.99584 12.9753 3.75927 12.6228 3.59759 12.2346C3.43592 11.8464 3.35232 11.4302 3.35156 11.0097C3.35244 10.5893 3.43614 10.1731 3.59787 9.78507C3.7596 9.397 3.9962 9.0446 4.29415 8.74798C4.59209 8.45137 4.94556 8.21635 5.33435 8.05637C5.72314 7.89638 6.13964 7.81456 6.56006 7.81556C7.57973 7.81556 8.48631 8.28802 9.07377 9.02402L13.3796 6.09248C13.2769 5.77585 13.2248 5.44498 13.2253 5.11211Z" fill="black"/></svg> Bagikan</button>
                 <button class="btn btn-outline" data-action="compare" data-id="${car.id}">⇄ Bandingkan</button>
+                <a class="btn btn-success btn-whatsapp-unit" href="${whatsappUnitUrl(car)}" target="_blank" rel="noreferrer"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;vertical-align:middle"><path d="M15.8776 4.09301C15.1135 3.32144 14.2035 2.70965 13.2005 2.29332C12.1976 1.87698 11.1218 1.66442 10.0359 1.66801C5.48594 1.66801 1.7776 5.37635 1.7776 9.92635C1.7776 11.3847 2.16094 12.8013 2.8776 14.0513L1.71094 18.3347L6.08594 17.1847C7.29427 17.843 8.6526 18.193 10.0359 18.193C14.5859 18.193 18.2943 14.4847 18.2943 9.93468C18.2943 7.72635 17.4359 5.65135 15.8776 4.09301ZM10.0359 16.793C8.8026 16.793 7.59427 16.4597 6.53594 15.8347L6.28594 15.6847L3.68594 16.368L4.3776 13.8347L4.21094 13.5763C3.52556 12.4822 3.16171 11.2174 3.16094 9.92635C3.16094 6.14301 6.24427 3.05968 10.0276 3.05968C11.8609 3.05968 13.5859 3.77635 14.8776 5.07635C15.5173 5.7129 16.0242 6.47013 16.369 7.30412C16.7137 8.13811 16.8894 9.03225 16.8859 9.93468C16.9026 13.718 13.8193 16.793 10.0359 16.793ZM13.8026 11.6597C13.5943 11.5597 12.5776 11.0597 12.3943 10.9847C12.2026 10.918 12.0693 10.8847 11.9276 11.0847C11.7859 11.293 11.3943 11.7597 11.2776 11.893C11.1609 12.0347 11.0359 12.0513 10.8276 11.943C10.6193 11.843 9.9526 11.618 9.16927 10.918C8.5526 10.368 8.14427 9.69301 8.01927 9.48468C7.9026 9.27635 8.0026 9.16801 8.11094 9.05968C8.2026 8.96801 8.31927 8.81801 8.41927 8.70135C8.51927 8.58468 8.56094 8.49301 8.6276 8.35968C8.69427 8.21801 8.66094 8.10135 8.61094 8.00135C8.56094 7.90135 8.14427 6.88468 7.9776 6.46801C7.81094 6.06801 7.63594 6.11801 7.51094 6.10968H7.11094C6.96927 6.10968 6.7526 6.15968 6.56094 6.36801C6.3776 6.57635 5.84427 7.07635 5.84427 8.09301C5.84427 9.10968 6.58594 10.093 6.68594 10.2263C6.78594 10.368 8.14427 12.4513 10.2109 13.343C10.7026 13.5597 11.0859 13.6847 11.3859 13.7763C11.8776 13.9347 12.3276 13.9097 12.6859 13.8597C13.0859 13.8013 13.9109 13.3597 14.0776 12.8763C14.2526 12.393 14.2526 11.9847 14.1943 11.893C14.1359 11.8013 14.0109 11.7597 13.8026 11.6597Z" fill="white"/></svg> Tanyakan Unit</a>
               </div>
               <div class="detail-price">${rupiah(car.price)}</div>
               <button class="btn btn-primary btn-block btn-lg" data-action="testdrive" data-id="${car.id}">Jadwalkan Test Drive</button>
@@ -648,11 +854,39 @@
     $('#galleryNext').addEventListener('click', () => { appState.galleryIndex = (appState.galleryIndex + 1) % galleryImages.length; renderDetail(); });
     $$('[data-thumb]', view).forEach(btn => btn.addEventListener('click', () => { appState.galleryIndex = Number(btn.dataset.thumb); renderDetail(); }));
     $('#tdpInput').addEventListener('input', event => {
-      const raw = numberOnly(event.target.value);
+      const input = event.target;
+      const wasFocused = document.activeElement === input;
+      const selectionEnd = typeof input.selectionEnd === 'number' ? input.selectionEnd : input.value.length;
+      const scrollTop = window.scrollY;
+      const digitIndex = String(input.value).slice(0, selectionEnd).replace(/\D/g, '').length;
+
+      const raw = numberOnly(input.value);
       appState.finance.tdp = raw;
-      event.target.value = raw ? new Intl.NumberFormat('id-ID').format(raw) : '';
+      input.value = raw ? new Intl.NumberFormat('id-ID').format(raw) : '';
       saveState();
       renderDetail();
+
+      if (wasFocused) {
+        const nextInput = $('#tdpInput');
+        nextInput.focus({ preventScroll: true });
+        const formatted = nextInput.value;
+        let newCaret = formatted.length;
+        if (digitIndex < String(raw).length) {
+          let count = 0;
+          newCaret = formatted.length;
+          for (let i = 0; i < formatted.length; i += 1) {
+            if (/\d/.test(formatted[i])) {
+              count += 1;
+            }
+            if (count === digitIndex) {
+              newCaret = i + 1;
+              break;
+            }
+          }
+        }
+        nextInput.setSelectionRange(newCaret, newCaret);
+        window.scrollTo({ top: scrollTop, left: window.scrollX });
+      }
     });
     $('#insuranceSelect').addEventListener('change', event => { appState.finance.insurance = event.target.value; saveState(); });
     $$('input[name="tenor"]', view).forEach(input => input.addEventListener('change', () => { appState.finance.tenor = Number(input.value); saveState(); renderDetail(); }));
@@ -1465,8 +1699,8 @@
             ${register ? `<label class="terms-check auth"><input id="authAgree" type="checkbox"> <span>Saya setuju dengan Syarat & Ketentuan GARASI</span></label>` : `<button class="forgot-link" id="forgotPassword">Lupa Password?</button>`}
             <button class="btn btn-primary btn-lg" id="authSubmit">${register ? 'Daftar' : 'Masuk'}</button>
             <div class="auth-alt">atau ${register ? 'daftar' : 'masuk'} dengan</div>
-            <button class="social-btn" id="googleAuth" type="button">G Google</button>
-            ${!register ? `<button class="simetris-btn" id="simetrisAuth" type="button"><span>↬</span> Masuk dengan SIMETRIS</button>` : ''}
+            <button class="social-btn" id="googleAuth" type="button"><svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin-right:8px"><path opacity="0.987" fill-rule="evenodd" clip-rule="evenodd" d="M11.2672 1.65742C12.4 1.53086 13.0703 1.53086 14.2875 1.65742C16.4421 1.97632 18.4394 2.97224 19.9906 4.50117C18.9424 5.49201 17.9079 6.49731 16.8875 7.5168C14.9333 5.86055 12.7521 5.47826 10.3438 6.36992C8.57708 7.18242 7.34688 8.49909 6.65313 10.3199C5.51944 9.47591 4.40052 8.61223 3.29688 7.7293C3.22018 7.68892 3.13258 7.67414 3.04688 7.68711C4.8 4.3069 7.53958 2.29648 11.2656 1.65586" fill="#F44336"/><path opacity="0.997" fill-rule="evenodd" clip-rule="evenodd" d="M3.04102 7.68662C3.12956 7.67308 3.21341 7.68714 3.29258 7.72881C4.39623 8.61175 5.51514 9.47542 6.64883 10.3194C6.47043 11.0289 6.35798 11.7533 6.31289 12.4835C6.35144 13.1897 6.46341 13.883 6.64883 14.5632L3.12539 17.3679C1.59102 14.1616 1.56289 10.9345 3.04102 7.68662Z" fill="#FFC107"/><path opacity="0.999" fill-rule="evenodd" clip-rule="evenodd" d="M19.8172 20.7655C18.7201 19.798 17.5715 18.8904 16.3766 18.0468C17.5745 17.2009 18.3016 16.0405 18.5578 14.5655H12.6875V10.489C16.0729 10.4608 19.4568 10.4895 22.8391 10.5749C23.4807 14.0593 22.7396 17.2009 20.6156 19.9999C20.3631 20.2684 20.0955 20.5239 19.8172 20.7655Z" fill="#448AFF"/><path opacity="0.993" fill-rule="evenodd" clip-rule="evenodd" d="M6.64844 14.5654C7.92969 17.7498 10.2786 19.2363 13.6953 19.0248C14.6544 18.9138 15.574 18.5787 16.3797 18.0467C17.5755 18.8925 18.7224 19.7988 19.8203 20.7654C18.0807 22.3286 15.8627 23.2562 13.5281 23.3967C12.9977 23.4391 12.4648 23.4391 11.9344 23.3967C7.95729 22.9279 5.02083 20.9186 3.125 17.3686L6.64844 14.5654Z" fill="#43A047"/></svg>Google</button>
+            ${!register ? `<button class="simetris-btn" id="simetrisAuth" type="button"><svg width="110" height="15" viewBox="0 0 152 21" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M27.9359 14.9789H30.1171C30.2652 14.9789 30.4396 14.9205 30.5863 14.818C32.4705 13.5011 34.0707 11.812 34.7498 9.58001C35.5028 6.81246 33.7111 4.93954 30.169 4.93954C26.6717 4.93954 21.6796 7.59093 19.5804 11.0279C19.5359 11.1008 19.5703 11.1604 19.6556 11.1604C19.741 11.1604 19.8443 11.1016 19.8896 11.0288C21.218 8.89212 24.6657 6.32986 28.4158 6.32986C29.7535 6.32986 32.2594 6.99219 31.677 9.79313C31.4614 10.8299 30.6397 12.5275 28.0118 14.2036C27.5596 14.492 27.495 14.9789 27.9359 14.9789Z" fill="white"/><path d="M30.3131 16.2576L33.7298 16.2576C33.8778 16.2576 34.0523 16.1991 34.1994 16.0971C36.7471 14.3321 38.9169 12.0626 39.8326 9.05372C40.8374 5.36091 38.4473 2.86183 33.7216 2.86183C29.0556 2.86183 22.3951 6.39965 19.5941 10.9857C19.5347 11.0829 19.5807 11.1624 19.6945 11.1624C19.8084 11.1624 19.9463 11.084 20.0067 10.9869C21.7792 8.13587 26.3792 4.71696 31.3824 4.71696C33.1671 4.71696 36.5103 5.60073 35.733 9.33809C35.4334 10.7782 34.2574 13.1739 30.3988 15.4981C29.9383 15.7754 29.8723 16.2576 30.3131 16.2576Z" fill="white"/><path d="M33.3122 18.0234H38.4296C38.5777 18.0234 38.752 17.9648 38.8997 17.8632C42.3612 15.4805 45.3162 12.411 46.5584 8.33091C47.9112 3.36241 44.6981 -4.57352e-07 38.3433 0C32.0687 4.51572e-07 23.1105 4.76005 19.3419 10.9305C19.2621 11.0612 19.3239 11.1681 19.477 11.1681C19.6301 11.1681 19.8155 11.0627 19.8968 10.932C22.2815 7.09609 28.4688 2.496 35.1969 2.496C37.5968 2.496 42.0922 3.68507 41.0454 8.71351C40.6302 10.7078 38.9661 14.0639 33.4056 17.2752C32.9398 17.5443 32.8714 18.0234 33.3122 18.0234Z" fill="white"/><path d="M18.9279 5.19784H16.7467C16.5987 5.19784 16.4242 5.25625 16.2775 5.35875C14.3933 6.67569 12.7932 8.36475 12.114 10.5967C11.3611 13.3643 13.1527 15.2372 16.6948 15.2372C20.1921 15.2372 25.1842 12.5858 27.2835 9.14883C27.3279 9.07599 27.2935 9.01638 27.2082 9.01638C27.1228 9.01638 27.0195 9.07514 26.9742 9.14797C25.6458 11.2846 22.1981 13.8469 18.448 13.8469C17.1103 13.8469 14.6044 13.1846 15.1868 10.3836C15.4024 9.34685 16.2242 7.64929 18.852 5.97321C19.3042 5.68478 19.3688 5.19784 18.9279 5.19784Z" fill="white"/><path d="M16.5507 3.91915L13.134 3.91915C12.986 3.91915 12.8116 3.9777 12.6644 4.07968C10.1167 5.8447 7.94688 8.11413 7.03124 11.123C6.02639 14.8158 8.41651 17.3149 13.1422 17.3149C17.8082 17.3149 24.4687 13.7771 27.2697 9.19103C27.3291 9.09384 27.2832 9.01432 27.1693 9.01432C27.0554 9.01432 26.9176 9.09271 26.8571 9.18987C25.0846 12.0409 20.4846 15.4598 15.4814 15.4598C13.6967 15.4598 10.3535 14.576 11.1308 10.8387C11.4304 9.39851 12.6064 7.00283 16.465 4.6787C16.9255 4.40134 16.9915 3.91915 16.5507 3.91915Z" fill="white"/><path d="M13.5516 2.15334L8.43418 2.15334C8.28609 2.15334 8.11177 2.21197 7.96414 2.31359C4.50265 4.69626 1.54763 7.76576 0.305407 11.8458C-1.04739 16.8144 2.16567 20.1768 8.52054 20.1768C14.7951 20.1768 23.7534 15.4167 27.5219 9.24629C27.6017 9.1156 27.5399 9.00866 27.3868 9.00866C27.2337 9.00866 27.0483 9.11408 26.9671 9.24474C24.5823 13.0807 18.395 17.6808 11.667 17.6808C9.267 17.6808 4.77158 16.4917 5.81844 11.4632C6.23362 9.46898 7.89776 6.1129 13.4582 2.90153C13.924 2.63251 13.9924 2.15334 13.5516 2.15334Z" fill="white"/><path d="M53.6488 17.8258C52.4776 17.8258 51.3926 17.7397 50.3936 17.5675C49.4119 17.3952 48.6713 17.1886 48.1719 16.9474L48.9986 12.9948C49.3603 13.2014 49.7994 13.3823 50.3161 13.5373C50.8501 13.6923 51.3754 13.8129 51.892 13.899C52.426 13.9851 52.8738 14.0281 53.2354 14.0281C53.6316 14.0281 53.9588 14.0195 54.2172 14.0023C54.4927 13.9851 54.6477 13.899 54.6822 13.744C54.7166 13.6062 54.6047 13.4942 54.3463 13.4081C54.088 13.322 53.7521 13.2273 53.3388 13.1239C52.9426 13.0206 52.5379 12.8914 52.1246 12.7364C51.2806 12.392 50.652 12.0217 50.2386 11.6255C49.8253 11.2122 49.6186 10.6697 49.6186 9.99796C49.6186 9.86017 49.6272 9.71378 49.6444 9.55877C49.6617 9.40376 49.6875 9.24015 49.7219 9.06791C50.0147 7.75897 50.7381 6.76864 51.892 6.09695C53.046 5.40803 54.8113 5.06357 57.1881 5.06357C57.7393 5.06357 58.3335 5.09801 58.9707 5.1669C59.608 5.21857 60.2108 5.28746 60.7791 5.37358C61.3475 5.45969 61.7867 5.56303 62.0967 5.68359L61.27 9.61044C60.7705 9.36932 60.2108 9.18848 59.5907 9.06791C58.9879 8.93013 58.4454 8.86124 57.9632 8.86124C57.722 8.86124 57.4551 8.86985 57.1623 8.88707C56.8867 8.88707 56.6456 8.91291 56.4389 8.96458C56.2322 8.99902 56.1117 9.07653 56.0772 9.19709C56.06 9.36932 56.3011 9.5071 56.8006 9.61044C57.3001 9.69656 57.8512 9.83434 58.454 10.0238C59.4185 10.3338 60.116 10.7041 60.5466 11.1347C60.9772 11.548 61.1925 12.0819 61.1925 12.7364C61.1925 12.8914 61.1753 13.055 61.1408 13.2273C61.1236 13.3823 61.0977 13.5545 61.0633 13.744C60.7877 15.0012 60.0644 16.0002 58.8932 16.7408C57.7393 17.4641 55.9911 17.8258 53.6488 17.8258Z" fill="white"/><path d="M64.4089 4.31436L65.3131 0H71.586L70.6818 4.31436H64.4089ZM61.6139 17.5675L63.2415 9.81712L63.7114 7.62118L64.2151 5.32191H70.4493L67.8659 17.5675H61.6139Z" fill="white"/><path d="M69.7068 17.5675L72.2902 5.32191H78.0771L78.0513 6.07111C78.6024 5.79554 79.2053 5.56303 79.8597 5.37358C80.5142 5.1669 81.2376 5.06357 82.0298 5.06357C83.3043 5.06357 84.1483 5.44247 84.5616 6.20028C85.1989 5.85582 85.8619 5.58026 86.5509 5.37358C87.257 5.1669 88.0579 5.06357 88.9535 5.06357C90.0558 5.06357 90.8825 5.33913 91.4336 5.89027C92.0019 6.42418 92.2861 7.19922 92.2861 8.21538C92.2861 8.64595 92.2345 9.13681 92.1311 9.68794L90.4777 17.5675H84.3549L85.8533 10.4371C85.8706 10.3683 85.8792 10.308 85.8792 10.2563C85.8964 10.1874 85.905 10.1357 85.905 10.1013C85.905 9.80851 85.7069 9.66211 85.3108 9.66211C85.018 9.66211 84.7511 9.77406 84.5099 9.99796L82.9082 17.5675H77.1471L78.6713 10.2821C78.6886 10.2132 78.6972 10.1271 78.6972 10.0238C78.6972 9.78267 78.5508 9.66211 78.258 9.66211C77.9135 9.66211 77.5863 9.81712 77.2763 10.1271L75.7004 17.5675H69.7068Z" fill="white"/><path d="M98.8091 17.8258C97.638 17.8258 96.5615 17.6364 95.5798 17.2575C94.6153 16.8786 93.8403 16.3188 93.2547 15.5782C92.6691 14.8376 92.3764 13.9162 92.3764 12.8139C92.3764 12.4006 92.428 11.9614 92.5314 11.4964C92.8241 10.1874 93.2806 9.0593 93.9006 8.11204C94.5378 7.14755 95.4162 6.39835 96.5357 5.86444C97.6552 5.33052 99.0933 5.06357 100.85 5.06357C102.021 5.06357 103.037 5.27024 103.899 5.68359C104.777 6.07972 105.449 6.63947 105.914 7.36284C106.396 8.06898 106.637 8.89569 106.637 9.84295C106.637 10.0324 106.62 10.2305 106.585 10.4371C106.568 10.6266 106.542 10.8247 106.508 11.0313L106.069 13.1239H97.9049C98.0944 13.4512 98.4302 13.7095 98.9125 13.899C99.3947 14.0712 100.187 14.1573 101.289 14.1573C102.064 14.1573 102.822 14.097 103.563 13.9765C104.321 13.8387 104.923 13.6923 105.371 13.5373L104.648 16.8958C103.235 17.5158 101.289 17.8258 98.8091 17.8258ZM98.5766 9.99796H101.393L101.444 9.76545C101.461 9.71378 101.47 9.63628 101.47 9.53294C101.47 9.32626 101.384 9.14542 101.212 8.99041C101.04 8.83541 100.73 8.7579 100.282 8.7579C99.765 8.7579 99.3689 8.86985 99.0933 9.09375C98.835 9.31765 98.6628 9.61905 98.5766 9.99796Z" fill="white"/><path d="M112.15 17.8258C110.755 17.8258 109.687 17.4986 108.946 16.8441C108.223 16.1724 107.861 15.2596 107.861 14.1056C107.861 13.6751 107.913 13.2273 108.016 12.7623L108.636 9.81712H107.164L108.119 5.32191H109.592L110.109 2.9193L116.619 1.65341L115.844 5.32191H118.35L117.265 9.81712H114.888L114.346 12.4264C114.328 12.4781 114.32 12.5384 114.32 12.6072C114.32 12.6589 114.32 12.702 114.32 12.7364C114.32 13.2531 114.656 13.5115 115.327 13.5115C115.878 13.5115 116.412 13.4253 116.929 13.2531L116.102 17.1283C115.517 17.3522 114.905 17.5244 114.268 17.645C113.648 17.7655 112.942 17.8258 112.15 17.8258Z" fill="white"/><path d="M116.935 17.5675L119.519 5.32191H125.642V6.01944C126.141 5.77832 126.77 5.56303 127.528 5.37358C128.303 5.1669 129.086 5.06357 129.879 5.06357L128.801 10.1788C128.371 10.1788 128.024 10.1788 127.502 10.1788C126.98 10.1788 126.502 10.1788 125.978 10.1788C125.453 10.1788 125.094 10.1788 124.738 10.1788L123.187 17.5675H116.935Z" fill="white"/><path d="M132.044 4.31436L132.948 0H139.639L138.735 4.31436H132.044ZM129.757 17.5675L131.288 10.1788H129.602L131.153 5.32191H138.593L136.009 17.5675H129.757Z" fill="white"/><path d="M143.45 17.6837C142.278 17.6837 141.193 17.5976 140.194 17.4254C139.213 17.2532 138.472 17.0465 137.973 16.8054L138.799 12.8527C139.161 13.0593 139.6 13.2402 140.117 13.3952C140.651 13.5502 141.176 13.6708 141.693 13.7569C142.227 13.843 142.675 13.8861 143.036 13.8861C143.432 13.8861 143.76 13.8774 144.018 13.8602C144.294 13.843 144.449 13.7569 144.483 13.6019C144.517 13.4641 144.405 13.3521 144.147 13.266C143.889 13.1799 143.553 13.0852 143.14 12.9818C142.743 12.8785 142.339 12.7493 141.925 12.5943C141.081 12.2499 140.453 11.8796 140.039 11.4834C139.626 11.0701 139.419 10.5276 139.419 9.85587C139.419 9.71808 139.428 9.57169 139.445 9.41668C139.462 9.26167 139.488 9.09806 139.523 8.92583C139.816 7.61688 140.539 6.62655 141.693 5.95486C142.847 5.26594 144.612 4.92148 146.989 4.92148C147.54 4.92148 148.134 4.95592 148.771 5.02481C149.409 5.07648 150.012 5.14537 150.58 5.23149C151.148 5.3176 151.587 5.42094 151.897 5.5415L151.071 9.46835C150.571 9.22723 150.012 9.04639 149.392 8.92583C148.789 8.78804 148.246 8.71915 147.764 8.71915C147.523 8.71915 147.256 8.72776 146.963 8.74498C146.688 8.74498 146.446 8.77082 146.24 8.82249C146.033 8.85693 145.912 8.93444 145.878 9.055C145.861 9.22723 146.102 9.36501 146.601 9.46835C147.101 9.55447 147.652 9.69225 148.255 9.8817C149.219 10.1917 149.917 10.562 150.347 10.9926C150.778 11.4059 150.993 11.9399 150.993 12.5943C150.993 12.7493 150.976 12.913 150.942 13.0852C150.924 13.2402 150.899 13.4124 150.864 13.6019C150.589 14.8592 149.865 15.8581 148.694 16.5987C147.54 17.322 145.792 17.6837 143.45 17.6837Z" fill="white"/></svg></button>` : ''}
             <p style="text-align:center">${register ? 'Sudah punya akun?' : 'Belum punya akun?'} <button class="forgot-link" id="switchAuth" type="button" style="font-weight:900">${register ? 'Masuk' : 'Daftar'}</button></p>
           </div>
         </div>
