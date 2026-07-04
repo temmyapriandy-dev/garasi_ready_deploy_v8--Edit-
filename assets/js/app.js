@@ -77,6 +77,7 @@
     route: 'home',
     detailId: 'sigra-2024',
     dealerName: 'AutoHigh',
+    dealerLocation: lsGet('garasi_v4_dealer_location', ''),
     accountTab: 'profile',
     galleryIndex: 0,
     catalogView: 'grid',
@@ -112,6 +113,7 @@
     lsSet('garasi_v4_sort', appState.sort);
     lsSet('garasi_v4_finance', appState.finance);
     lsSet('garasi_v4_application', appState.application);
+    lsSet('garasi_v4_dealer_location', appState.dealerLocation);
   }
 
   function currentCar() {
@@ -204,6 +206,14 @@
         $('#profileMenu').classList.remove('is-open');
         $('#profileButton').setAttribute('aria-expanded', 'false');
       }
+
+      if (!event.target.closest('.quick-combobox')) {
+        $$('.quick-combobox.is-open').forEach(combo => {
+          combo.classList.remove('is-open');
+          $('.quick-combobox__trigger', combo)?.setAttribute('aria-expanded', 'false');
+        });
+        document.body.classList.remove('quick-combobox-open');
+      }
     });
 
     document.addEventListener('keydown', event => {
@@ -213,7 +223,7 @@
 
   function routeFromHash() {
     const route = (location.hash || '#home').replace('#', '');
-    const allowed = ['home', 'catalog', 'detail', 'testdrive', 'application', 'dealer', 'compare', 'account'];
+    const allowed = ['home', 'catalog', 'detail', 'testdrive', 'application', 'dealers', 'dealer', 'compare', 'account'];
     appState.route = allowed.includes(route) ? route : 'home';
     if (appState.route === 'account' && !appState.user.loggedIn) {
       appState.route = 'home';
@@ -232,7 +242,7 @@
   function renderApp() {
     renderHeader();
     $$('.view').forEach(view => view.classList.toggle('is-active', view.dataset.view === appState.route));
-    const renderMap = { home: renderHome, catalog: renderCatalog, detail: renderDetail, testdrive: renderTestDrive, application: renderApplication, dealer: renderDealer, compare: renderCompare, account: renderAccount };
+    const renderMap = { home: renderHome, catalog: renderCatalog, detail: renderDetail, testdrive: renderTestDrive, application: renderApplication, dealers: renderDealers, dealer: renderDealer, compare: renderCompare, account: renderAccount };
     renderMap[appState.route]?.();
     renderCompareDock();
     $('#mainContent').focus({ preventScroll: true });
@@ -322,6 +332,10 @@
     return [...new Set(cars.map(car => cityFromLocation(car.location)).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'id-ID'));
   }
 
+  function dealerLocationOptions() {
+    return [...new Set(dealers.map(dealer => cityFromLocation(dealer.location)).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'id-ID'));
+  }
+
   function normalizeFilters(filters = {}) {
     const normalized = { ...defaultFilters(), ...filters };
     if (normalized.dealerType === 'Garasi Simasfin') normalized.dealerType = 'Garasi SimasFin';
@@ -404,6 +418,16 @@
     return `${new Intl.NumberFormat('id-ID').format(number)}${suffix}`;
   }
 
+  function dealerTypeChip(dealerType, className = 'dealer-chip-badge') {
+    const dealerBadgeMap = {
+      'Garasi Dealer': 'Dealer SiMerah.svg',
+      'Garasi SimasFin': 'Dealer SimasFin.svg'
+    };
+    return dealerBadgeMap[dealerType]
+      ? `<img class="${className}" src="assets/img/${dealerBadgeMap[dealerType]}" alt="${dealerType}">`
+      : `<span class="badge badge-dealer">${dealerType}</span>`;
+  }
+
   function carCard(car) {
     const favorite = appState.favorites.includes(car.id);
     const compare = appState.compare.includes(car.id);
@@ -412,8 +436,7 @@
         <div class="car-card__image">
           <img src="${car.image}" alt="${car.title}" loading="lazy">
           <div class="card-badges">
-            <span class="badge badge-dealer">${car.dealerType}</span>
-            ${car.certified ? '<span class="badge badge-certified">✓ Terinspeksi</span>' : ''}
+            ${dealerTypeChip(car.dealerType)}
           </div>
           <button type="button" class="compare-btn ${compare ? 'is-active' : ''}" data-action="compare" data-id="${car.id}" title="Bandingkan mobil">⇄</button>
           <button type="button" class="favorite-btn ${favorite ? 'is-active' : ''}" data-action="favorite" data-id="${car.id}" title="Simpan favorit">${favorite ? '♥' : '♡'}</button>
@@ -430,6 +453,33 @@
           </div>
         </div>
       </article>`;
+  }
+
+  function quickCombobox({ id, label, placeholder, options, searchable = false, value = '', fieldClass = '' }) {
+    const selected = options.find(option => String(option.value) === String(value));
+    const selectedLabel = selected?.label || placeholder;
+    return `
+      <div class="field quick-combobox-field ${fieldClass}">
+        <label for="${id}Trigger">${label}</label>
+        <input type="hidden" id="${id}" value="${escapeHTML(value)}">
+        <div class="quick-combobox" data-quick-combobox="${id}">
+          <button type="button" class="quick-combobox__trigger" id="${id}Trigger" aria-haspopup="listbox" aria-expanded="false">
+            <span>${selectedLabel}</span>
+            <b aria-hidden="true"></b>
+          </button>
+          <div class="quick-combobox__menu">
+            ${searchable ? `<input class="quick-combobox__search" type="search" placeholder="Cari ${label.toLowerCase()}" autocomplete="off">` : ''}
+            <div class="quick-combobox__options" role="listbox">
+              <button type="button" class="${!value ? 'is-selected' : ''}" data-quick-option data-value="" role="option">${placeholder}</button>
+              ${options.map(option => `<button type="button" class="${String(option.value) === String(value) ? 'is-selected' : ''}" data-quick-option data-value="${escapeHTML(option.value)}" role="option">${option.label}</button>`).join('')}
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function dealerCard(dealer) {
+    return `<article class="dealer-card" data-dealer="${dealer.name}" role="button" tabindex="0"><img src="${dealer.img}" alt="${dealer.name}" loading="lazy"><div class="dealer-card__body"><div class="dealer-card__title"><h3>${dealer.name}</h3><span>→</span></div><p>${dealer.location}</p><p>☎ ${dealer.phone}</p><span class="badge badge-certified">★ ${dealer.rating} • ${dealer.units} unit</span><button class="btn btn-outline btn-block" type="button">Lihat Dealer</button></div></article>`;
   }
 
   function bindCarActions(root = document) {
@@ -481,10 +531,22 @@
     view.innerHTML = `
       <section class="hero">
         <div class="container hero-inner">
-          <div>
-            <div class="eyebrow">🚗 GARASI by Sinarmas Multifinance</div>
-            <h1>Cari, test drive, dan ajukan kredit mobil bekas dalam satu tempat.</h1>
-            <p>Marketplace mobil bekas dengan unit dealer rekanan, inspeksi kendaraan, simulasi kredit transparan, dan proses pembiayaan yang terintegrasi.</p>
+          <div class="hero-copy-carousel" aria-label="Banner utama GARASI">
+            <div class="hero-copy-track">
+              <article class="hero-copy-slide">
+                <h1>Cari, test drive, dan ajukan kredit mobil bekas dalam satu tempat.</h1>
+                <p>Marketplace mobil bekas dengan unit dealer rekanan, inspeksi kendaraan, simulasi kredit transparan, dan proses pembiayaan yang terintegrasi.</p>
+              </article>
+              <article class="hero-copy-slide">
+                <h1>Temukan mobil bekas berkualitas dari dealer terpercaya.</h1>
+                <p>Jelajahi pilihan unit siap dipilih, cek detail kendaraan, dan lanjutkan proses pembelian dengan alur yang lebih jelas.</p>
+              </article>
+              <article class="hero-copy-slide">
+                <h1>Bandingkan harga, TDP, dan angsuran sebelum memilih.</h1>
+                <p>Gunakan filter cepat dan fitur perbandingan untuk menemukan mobil yang paling sesuai dengan budget dan kebutuhanmu.</p>
+              </article>
+            </div>
+            <div class="hero-copy-dots" aria-hidden="true"><span></span><span></span><span></span></div>
             <div class="hero-actions">
               <button class="btn btn-primary btn-lg" data-nav="catalog">Cari Mobil Sekarang</button>
               <button class="btn btn-outline btn-lg" data-nav="compare">Bandingkan Mobil</button>
@@ -497,17 +559,46 @@
             </div>
           </div>
           <div class="hero-panel">
-            <div class="hero-image"><div class="hero-image__caption"><strong></strong><span></span></div></div>
-            <div class="hero-search-card hero-search-card--expanded">
+            <div class="hero-image hero-promo-carousel" aria-label="Banner promo GARASI">
+              <div class="hero-promo-track">
+                <article class="hero-promo-slide is-active hero-promo-slide--red">
+                  <img src="assets/img/Banner SIMETRIS-01.jpg" alt="Banner SIMETRIS 01">
+                </article>
+                <article class="hero-promo-slide hero-promo-slide--dark">
+                  <img src="assets/img/Banner SIMETRIS-02.jpg" alt="Banner SIMETRIS 02">
+                </article>
+                <article class="hero-promo-slide hero-promo-slide--blue">
+                  <img src="assets/img/Banner SIMETRIS-03.jpg" alt="Banner SIMETRIS 03">
+                </article>
+                <article class="hero-promo-slide hero-promo-slide--red">
+                  <img src="assets/img/Banner SIMETRIS-04.jpg" alt="Banner SIMETRIS 04">
+                </article>
+              </div>
+              <button type="button" class="hero-promo-nav hero-promo-nav--prev" data-promo-nav="prev" aria-label="Banner promo sebelumnya">‹</button>
+              <button type="button" class="hero-promo-nav hero-promo-nav--next" data-promo-nav="next" aria-label="Banner promo berikutnya">›</button>
+            </div>
+            <button type="button" class="mobile-quick-filter-toggle" id="mobileQuickFilterToggle" aria-expanded="false" aria-controls="homeQuickSearch">
+              <span>⌕</span>
+              <strong>Cari mobil cepat</strong>
+              <small>Brand, budget, lokasi, transmisi</small>
+            </button>
+            <div class="hero-search-card hero-search-card--expanded" id="homeQuickSearch">
               <div class="quick-card-header">
                 <div><strong>Cari Mobil Impian-Mu</strong><span>Filter cepat seperti marketplace mobil profesional</span></div>
                 <span class="badge badge-red">Cepat & Presisi</span>
               </div>
               <div class="quick-fields quick-fields--four">
-                <div class="field"><label>Merek</label><select id="quickBrand"><option value="">Semua Merek</option>${unique('brand').map(item => `<option>${item}</option>`).join('')}</select></div>
-                <div class="field"><label>Budget Maksimum</label><select id="quickBudget"><option value="">Semua Harga</option><option value="150000000">≤ Rp 150 Juta</option><option value="200000000">≤ Rp 200 Juta</option><option value="350000000">≤ Rp 350 Juta</option></select></div>
-                <div class="field"><label>Lokasi</label><select id="quickLocation"><option value="">Semua Lokasi</option>${locationOptions().map(l => `<option>${l}</option>`).join('')}</select></div>
-                <div class="field"><label>Transmisi</label><select id="quickTrans"><option value="">Semua</option><option>Automatic</option><option>Manual</option></select></div>
+                ${quickCombobox({ id: 'quickBrand', label: 'Merek', placeholder: 'Semua Merek', searchable: true, options: unique('brand').map(item => ({ value: item, label: item })) })}
+                ${quickCombobox({ id: 'quickBudget', label: 'Budget Maksimum', placeholder: 'Semua Harga', options: [
+                  { value: '150000000', label: '≤ Rp 150 Juta' },
+                  { value: '200000000', label: '≤ Rp 200 Juta' },
+                  { value: '350000000', label: '≤ Rp 350 Juta' }
+                ] })}
+                ${quickCombobox({ id: 'quickLocation', label: 'Lokasi', placeholder: 'Semua Lokasi', searchable: true, options: locationOptions().map(item => ({ value: item, label: item })) })}
+                ${quickCombobox({ id: 'quickTrans', label: 'Transmisi', placeholder: 'Semua', options: [
+                  { value: 'Automatic', label: 'Automatic' },
+                  { value: 'Manual', label: 'Manual' }
+                ] })}
               </div>
               <div class="quick-cta">
                 <div class="notice">ⓘ Gunakan filter cepat atau lanjut ke katalog untuk filter lebih detail.</div>
@@ -546,8 +637,11 @@
 
       <section class="section dealer-section" id="dealers">
         <div class="container">
-          <div class="section-head"><div><h2 class="section-title">Top Dealer Rekanan</h2><p class="section-subtitle">Dealer dengan rating dan ketersediaan unit terbaik.</p></div></div>
-          <div class="cards-grid">${dealers.map(d => `<article class="dealer-card" data-dealer="${d.name}" role="button" tabindex="0"><img src="${d.img}" alt="${d.name}"><div class="dealer-card__body"><div class="dealer-card__title"><h3>${d.name}</h3><span>→</span></div><p>${d.location}</p><p>☎ ${d.phone}</p><span class="badge badge-certified">★ ${d.rating} • ${d.units} unit</span><button class="btn btn-outline btn-block" type="button" style="margin-top:12px">Lihat Dealer</button></div></article>`).join('')}</div>
+          <div class="section-head">
+            <div><h2 class="dealer-prime-logo" aria-label="Dealer Prime"><span>Dealer Pr</span><span class="dealer-prime-logo__i">i</span><span>me</span></h2><p class="section-subtitle">Dealer dengan rating dan ketersediaan unit terbaik.</p></div>
+            <button class="link-button dealer-link-button" data-nav="dealers">Tampilkan Semua →</button>
+          </div>
+          <div class="cards-grid dealer-card-grid">${dealers.map(dealerCard).join('')}</div>
         </div>
       </section>
 
@@ -586,7 +680,91 @@
       saveState();
       navigate('catalog');
     });
+    $('#mobileQuickFilterToggle')?.addEventListener('click', () => {
+      const searchCard = $('#homeQuickSearch');
+      const isOpen = searchCard.classList.toggle('is-open');
+      $('#mobileQuickFilterToggle').setAttribute('aria-expanded', String(isOpen));
+    });
+    bindQuickComboboxes(view);
+    bindHeroPromoCarousel(view);
     bindCarActions(view);
+  }
+
+  function bindQuickComboboxes(root = document) {
+    $$('.quick-combobox', root).forEach(combo => {
+      const trigger = $('.quick-combobox__trigger', combo);
+      const hidden = $(`#${combo.dataset.quickCombobox}`, root);
+      const search = $('.quick-combobox__search', combo);
+      const options = $$('.quick-combobox__options button', combo);
+      if (!trigger || !hidden) return;
+
+      trigger.addEventListener('click', event => {
+        event.stopPropagation();
+        const isOpen = combo.classList.toggle('is-open');
+        trigger.setAttribute('aria-expanded', String(isOpen));
+        $$('.quick-combobox.is-open', root).forEach(other => {
+          if (other !== combo) {
+            other.classList.remove('is-open');
+            $('.quick-combobox__trigger', other)?.setAttribute('aria-expanded', 'false');
+          }
+        });
+        document.body.classList.toggle('quick-combobox-open', isOpen);
+        if (isOpen && search) setTimeout(() => search.focus(), 0);
+      });
+
+      combo.addEventListener('click', event => {
+        if (event.target !== combo || !combo.classList.contains('is-open')) return;
+        combo.classList.remove('is-open');
+        trigger.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('quick-combobox-open');
+      });
+
+      search?.addEventListener('input', () => {
+        const q = search.value.trim().toLowerCase();
+        options.forEach(option => {
+          option.hidden = q && !option.textContent.toLowerCase().includes(q);
+        });
+      });
+
+      options.forEach(option => option.addEventListener('click', event => {
+        event.stopPropagation();
+        hidden.value = option.dataset.value || '';
+        $('.quick-combobox__trigger span', combo).textContent = option.textContent;
+        options.forEach(item => item.classList.toggle('is-selected', item === option));
+        combo.classList.remove('is-open');
+        trigger.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('quick-combobox-open');
+        if (search) {
+          search.value = '';
+          options.forEach(item => item.hidden = false);
+        }
+      }));
+    });
+  }
+
+  function bindHeroPromoCarousel(root) {
+    const carousel = $('.hero-promo-carousel', root);
+    if (!carousel) return;
+    const slides = $$('.hero-promo-slide', carousel);
+    let activeIndex = 0;
+    let timer = null;
+
+    const showSlide = index => {
+      activeIndex = (index + slides.length) % slides.length;
+      slides.forEach((slide, slideIndex) => slide.classList.toggle('is-active', slideIndex === activeIndex));
+    };
+    const restartTimer = () => {
+      clearInterval(timer);
+      timer = setInterval(() => showSlide(activeIndex + 1), 5200);
+    };
+
+    $$('[data-promo-nav]', carousel).forEach(button => button.addEventListener('click', () => {
+      showSlide(activeIndex + (button.dataset.promoNav === 'next' ? 1 : -1));
+      restartTimer();
+    }));
+    carousel.addEventListener('mouseenter', () => clearInterval(timer));
+    carousel.addEventListener('mouseleave', restartTimer);
+    restartTimer();
   }
 
   function unique(key) {
@@ -609,16 +787,22 @@
         <button class="btn btn-outline filter-toggle" id="filterToggle">☰ Tampilkan Filter</button>
         <div class="catalog-layout">
           <aside class="filter-panel" id="filterPanel">
-            <div class="filter-head"><div><h2>Cari Mobil Impian-Mu</h2><p>Atur preferensi unit secara cepat dan presisi.</p></div><span>Filter</span></div>
+            <div class="filter-head"><div><h2>Cari Mobil Impian-Mu</h2><p>Atur preferensi unit secara cepat dan presisi.</p></div><button type="button" class="filter-close" id="filterClose" aria-label="Tutup filter">×</button></div>
             <div class="filter-scroll">
-              <div class="field"><label>Tipe Dealer</label><select id="filterDealerType"><option value="">Semua dealer</option><option ${appState.filters.dealerType === 'Garasi Dealer' ? 'selected' : ''}>Garasi Dealer</option><option ${appState.filters.dealerType === 'Garasi SimasFin' ? 'selected' : ''}>Garasi SimasFin</option></select></div>
+              ${quickCombobox({ id: 'filterDealerType', label: 'Tipe Dealer', placeholder: 'Semua dealer', value: appState.filters.dealerType, options: [
+                { value: 'Garasi Dealer', label: 'Dealer SiMerah' },
+                { value: 'Garasi SimasFin', label: 'Dealer SimasFin' }
+              ] })}
               <div class="filter-section field"><label>Kata Kunci</label><input id="filterQ" value="${escapeHTML(appState.filters.q)}" placeholder="Sigra, Avanza, Fortuner"></div>
-              <div class="filter-section field"><label>Lokasi</label><select id="filterLocation"><option value="">Semua lokasi</option>${locationOptions().map(l => `<option ${l === appState.filters.location ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+              ${quickCombobox({ id: 'filterLocation', label: 'Lokasi', placeholder: 'Semua lokasi', searchable: true, value: appState.filters.location, fieldClass: 'filter-section', options: locationOptions().map(item => ({ value: item, label: item })) })}
               ${rangeControl({ label: 'Rentang Harga', minId: 'filterMinPrice', maxId: 'filterMaxPrice', minValue: appState.filters.minPrice, maxValue: appState.filters.maxPrice, minLimit: rangeLimits.price.min, maxLimit: rangeLimits.price.max, step: rangeLimits.price.step, prefix: 'Rp ' })}
-              <div class="filter-section field"><label>Merek Mobil</label><select id="filterBrand"><option value="">Semua merek</option>${unique('brand').map(b => `<option ${b === appState.filters.brand ? 'selected' : ''}>${b}</option>`).join('')}</select></div>
-              <div class="filter-section field"><label>Tipe Mobil</label><select id="filterType"><option value="">Semua tipe</option>${unique('type').map(t => `<option ${t === appState.filters.type ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
-              <div class="filter-section"><label class="filter-label">Tahun Minimal - Tahun Maksimal</label><div class="range-fields"><select id="filterMinYear"><option value="">Min</option>${yearOptions.map(y => `<option value="${y}" ${String(y) === String(appState.filters.minYear) ? 'selected' : ''}>${y}</option>`).join('')}</select><select id="filterMaxYear"><option value="">Max</option>${yearOptions.map(y => `<option value="${y}" ${String(y) === String(appState.filters.maxYear) ? 'selected' : ''}>${y}</option>`).join('')}</select></div></div>
-              <div class="filter-section field"><label>Transmisi</label><select id="filterTrans"><option value="">Semua transmisi</option><option ${appState.filters.trans === 'Automatic' ? 'selected' : ''}>Automatic</option><option ${appState.filters.trans === 'Manual' ? 'selected' : ''}>Manual</option></select></div>
+              ${quickCombobox({ id: 'filterBrand', label: 'Merek Mobil', placeholder: 'Semua merek', searchable: true, value: appState.filters.brand, fieldClass: 'filter-section', options: unique('brand').map(item => ({ value: item, label: item })) })}
+              ${quickCombobox({ id: 'filterType', label: 'Tipe Mobil', placeholder: 'Semua tipe', value: appState.filters.type, fieldClass: 'filter-section', options: unique('type').map(item => ({ value: item, label: item })) })}
+              <div class="filter-section"><label class="filter-label">Tahun Minimal - Tahun Maksimal</label><div class="range-fields combobox-range-fields">${quickCombobox({ id: 'filterMinYear', label: 'Tahun min', placeholder: 'Min', value: appState.filters.minYear, options: yearOptions.map(item => ({ value: item, label: item })) })}${quickCombobox({ id: 'filterMaxYear', label: 'Tahun max', placeholder: 'Max', value: appState.filters.maxYear, options: yearOptions.map(item => ({ value: item, label: item })) })}</div></div>
+              ${quickCombobox({ id: 'filterTrans', label: 'Transmisi', placeholder: 'Semua transmisi', value: appState.filters.trans, fieldClass: 'filter-section', options: [
+                { value: 'Automatic', label: 'Automatic' },
+                { value: 'Manual', label: 'Manual' }
+              ] })}
               ${rangeChecklist({ title: 'Range Kilometer', name: 'filterKmRanges', options: filterRanges.km, selected: appState.filters.kmRanges })}
               ${rangeChecklist({ title: 'Range Cicilan', name: 'filterMonthlyRanges', options: filterRanges.monthly, selected: appState.filters.monthlyRanges })}
               ${rangeChecklist({ title: 'Range Bayar Pertama (TDP)', name: 'filterTdpRanges', options: filterRanges.tdp, selected: appState.filters.tdpRanges })}
@@ -646,12 +830,14 @@
       </div>`;
 
     $('#filterToggle')?.addEventListener('click', () => $('#filterPanel').classList.toggle('is-open'));
+    $('#filterClose')?.addEventListener('click', () => $('#filterPanel').classList.remove('is-open'));
     $('#applyFilter').addEventListener('click', applyFilters);
     $('#resetFilter').addEventListener('click', resetFilters);
     $('#emptyReset')?.addEventListener('click', resetFilters);
     $('#sortSelect').addEventListener('change', event => { appState.sort = event.target.value; saveState(); renderCatalog(); });
     $('#gridView').addEventListener('click', () => { appState.catalogView = 'grid'; renderCatalog(); });
     $('#listView').addEventListener('click', () => { appState.catalogView = 'list'; renderCatalog(); });
+    bindQuickComboboxes(view);
     bindRangeControls(view);
     $$('[data-remove-filter]', view).forEach(button => button.addEventListener('click', () => {
       appState.filters[button.dataset.removeFilter] = ['kmRanges', 'monthlyRanges', 'tdpRanges'].includes(button.dataset.removeFilter) ? [] : '';
@@ -699,10 +885,13 @@
     const labels = { q: 'Keyword', brand: 'Merek', location: 'Lokasi', trans: 'Transmisi', type: 'Tipe', dealerType: 'Dealer', minPrice: 'Harga Min', maxPrice: 'Harga Max', minYear: 'Tahun Min', maxYear: 'Tahun Max', kmRanges: 'KM', monthlyRanges: 'Cicilan', tdpRanges: 'TDP' };
     return entries.map(([key, value]) => {
       const rangeMap = { kmRanges: filterRanges.km, monthlyRanges: filterRanges.monthly, tdpRanges: filterRanges.tdp };
+      const dealerTypeLabel = { 'Garasi Dealer': 'Dealer SiMerah', 'Garasi SimasFin': 'Dealer SimasFin' };
       const formatted = rangeMap[key]
         ? value.map(id => rangeMap[key].find(option => option.id === id)?.label).filter(Boolean).join(', ')
         : ['minPrice','maxPrice'].includes(key)
         ? rupiah(numberOnly(value))
+        : key === 'dealerType'
+        ? dealerTypeLabel[value] || value
         : value;
       return `<span class="chip">${labels[key] || key}: ${formatted}<button type="button" data-remove-filter="${key}">×</button></span>`;
     }).join('');
@@ -776,49 +965,16 @@ Mohon informasi mengenai ketersediaan unit saat ini serta persyaratan untuk peng
       <div class="container detail-page">
         <div class="breadcrumb"><span>Beranda</span><span>›</span><span>Mobil Bekas</span><span>›</span><strong>${car.title}</strong></div>
         <div class="detail-layout">
-          <div>
-            <div class="gallery-card">
-              <div class="gallery-main">
-                <img src="${galleryImages[appState.galleryIndex]}" alt="${car.title}">
-                <button class="gallery-nav prev" id="galleryPrev">‹</button><button class="gallery-nav next" id="galleryNext">›</button>
-                <span class="gallery-count">${appState.galleryIndex + 1}/${galleryImages.length}</span>
-              </div>
-              <div class="thumb-row">${galleryImages.map((img, index) => `<button class="${index === appState.galleryIndex ? 'is-active' : ''}" data-thumb="${index}"><img src="${img}" alt="Foto ${index + 1}"></button>`).join('')}</div>
-              <div class="dealer-strip">
-                <div class="dealer-strip__left"><div class="dealer-avatar">🏬</div><div><h3>${car.dealer}</h3><p>${car.location}</p><span class="badge badge-dealer">${car.dealerType}</span> ${car.certified ? '<span class="badge badge-certified">Terverifikasi GARASI</span>' : ''}</div></div>
-                <div class="detail-actions"><button class="btn btn-outline" id="openDealerCatalog">Lihat Katalog Dealer</button></div>
-              </div>
+          <div class="gallery-card">
+            <div class="gallery-main">
+              <img src="${galleryImages[appState.galleryIndex]}" alt="${car.title}">
+              <button class="gallery-nav prev" id="galleryPrev">‹</button><button class="gallery-nav next" id="galleryNext">›</button>
+              <span class="gallery-count">${appState.galleryIndex + 1}/${galleryImages.length}</span>
             </div>
-
-            <div class="detail-sections">
-              <div class="detail-box">
-                <h2>Detail Kendaraan</h2>
-                <div class="spec-grid">
-                  ${specItem('🛣️','Kilometer',`${new Intl.NumberFormat('id-ID').format(car.km)} KM`)}
-                  ${specItem('🔢','Plat Nomor',`Plat ${car.plate}`)}
-                  ${specItem('⛽','Bahan Bakar',car.fuel)}
-                  ${specItem('⚙️','Transmisi',car.trans)}
-                  ${specItem('📅','Tahun Pembuatan',car.year)}
-                  ${specItem('📄','Masa Berlaku STNK',car.stnk)}
-                  ${specItem('📍','Lokasi Unit',car.location)}
-                  ${specItem('🎨','Warna',car.color)}
-                  ${specItem('🚘','Tipe',car.type)}
-                </div>
-              </div>
-              <div class="detail-box inspection-card">
-                <h2>Ringkasan Inspeksi</h2>
-                <p class="section-subtitle">Skor dan item inspeksi untuk membantu customer lebih yakin sebelum test drive.</p>
-                <div class="inspection-grid">
-                  <div class="inspection-item"><div class="inspection-score">${car.score}</div><small>Skor Unit</small></div>
-                  <div class="inspection-item"><div class="inspection-score">A</div><small>Mesin</small></div>
-                  <div class="inspection-item"><div class="inspection-score">A-</div><small>Interior</small></div>
-                  <div class="inspection-item"><div class="inspection-score">B+</div><small>Eksterior</small></div>
-                </div>
-              </div>
-              <div class="detail-box">
-                <h2>Rekomendasi Lainnya Untuk Anda</h2>
-                <div class="recommend-row">${cars.filter(x => x.id !== car.id).slice(0, 3).map(carCard).join('')}</div>
-              </div>
+            <div class="thumb-row">${galleryImages.map((img, index) => `<button class="${index === appState.galleryIndex ? 'is-active' : ''}" data-thumb="${index}"><img src="${img}" alt="Foto ${index + 1}"></button>`).join('')}</div>
+            <div class="dealer-strip">
+              <div class="dealer-strip__left"><div class="dealer-avatar">🏬</div><div><h3>${car.dealer}</h3><p>${car.location}</p><div class="dealer-strip__badges">${dealerTypeChip(car.dealerType, 'dealer-chip-badge dealer-strip-chip')} ${car.certified ? '<span class="badge badge-certified">Terverifikasi GARASI</span>' : ''}</div></div></div>
+              <div class="detail-actions"><button class="btn btn-outline" id="openDealerCatalog">Lihat Katalog Dealer</button></div>
             </div>
           </div>
 
@@ -847,6 +1003,37 @@ Mohon informasi mengenai ketersediaan unit saat ini serta persyaratan untuk peng
               </div>
             </div>
           </aside>
+
+          <div class="detail-sections">
+            <div class="detail-box">
+              <h2>Detail Kendaraan</h2>
+              <div class="spec-grid">
+                ${specItem('🛣️','Kilometer',`${new Intl.NumberFormat('id-ID').format(car.km)} KM`)}
+                ${specItem('🔢','Plat Nomor',`Plat ${car.plate}`)}
+                ${specItem('⛽','Bahan Bakar',car.fuel)}
+                ${specItem('⚙️','Transmisi',car.trans)}
+                ${specItem('📅','Tahun Pembuatan',car.year)}
+                ${specItem('📄','Masa Berlaku STNK',car.stnk)}
+                ${specItem('📍','Lokasi Unit',car.location)}
+                ${specItem('🎨','Warna',car.color)}
+                ${specItem('🚘','Tipe',car.type)}
+              </div>
+            </div>
+            <div class="detail-box inspection-card">
+              <h2>Ringkasan Inspeksi</h2>
+              <p class="section-subtitle">Skor dan item inspeksi untuk membantu customer lebih yakin sebelum test drive.</p>
+              <div class="inspection-grid">
+                <div class="inspection-item"><div class="inspection-score">${car.score}</div><small>Skor Unit</small></div>
+                <div class="inspection-item"><div class="inspection-score">A</div><small>Mesin</small></div>
+                <div class="inspection-item"><div class="inspection-score">A-</div><small>Interior</small></div>
+                <div class="inspection-item"><div class="inspection-score">B+</div><small>Eksterior</small></div>
+              </div>
+            </div>
+            <div class="detail-box">
+              <h2>Rekomendasi Lainnya Untuk Anda</h2>
+              <div class="recommend-row">${cars.filter(x => x.id !== car.id).slice(0, 3).map(carCard).join('')}</div>
+            </div>
+          </div>
         </div>
       </div>`;
 
@@ -1599,6 +1786,107 @@ Mohon informasi mengenai ketersediaan unit saat ini serta persyaratan untuk peng
   }
 
 
+  function renderDealers() {
+    const location = appState.dealerLocation || '';
+    const locations = dealerLocationOptions();
+    const filteredDealers = location ? dealers.filter(dealer => cityFromLocation(dealer.location) === location) : dealers;
+    const view = $('#view-dealers');
+    view.innerHTML = `
+      <div class="dealers-page">
+        <section class="dealers-hero">
+          <div class="container">
+            <div>
+              <h1 class="dealer-prime-logo" aria-label="Dealer Prime"><span>Dealer Pr</span><span class="dealer-prime-logo__i">i</span><span>me</span></h1>
+              <p>Temukan dealer rekanan terkurasi berdasarkan lokasi dan ketersediaan unit.</p>
+            </div>
+            <div class="dealers-filter">
+              <label for="dealerLocationSearch">Lokasi</label>
+              <div class="dealer-location-combobox" id="dealerLocationCombobox">
+                <button type="button" class="dealer-location-trigger" id="dealerLocationTrigger" aria-haspopup="listbox" aria-expanded="false">
+                  <span>${location || 'Semua Lokasi'}</span>
+                  <b aria-hidden="true"></b>
+                </button>
+                <div class="dealer-location-menu" id="dealerLocationMenu">
+                  <input id="dealerLocationSearch" type="search" placeholder="Cari lokasi" autocomplete="off">
+                  <div class="dealer-location-options" id="dealerLocationOptions" role="listbox">
+                    <button type="button" class="${!location ? 'is-selected' : ''}" data-location-option="" role="option">Semua Lokasi</button>
+                    ${locations.map(item => `<button type="button" class="${item === location ? 'is-selected' : ''}" data-location-option="${item}" role="option">${item}</button>`).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="container dealers-list-section">
+          <div class="dealer-list-head">
+            <div>
+              <h2>${filteredDealers.length} Dealer Prime</h2>
+              <p>${location ? `Menampilkan dealer di ${location}.` : 'Semua dealer rekanan aktif GARASI.'}</p>
+            </div>
+            ${location ? '<button class="link-button" id="resetDealerLocation">Reset Filter</button>' : ''}
+          </div>
+          <div class="cards-grid dealer-card-grid dealer-card-grid--page">${filteredDealers.map(dealerCard).join('')}</div>
+          ${!filteredDealers.length ? `<div class="empty-state"><div><h3>Dealer tidak ditemukan</h3><p>Coba pilih lokasi lain.</p></div></div>` : ''}
+        </section>
+      </div>`;
+    bindDealerLocationSearch();
+    $('#resetDealerLocation')?.addEventListener('click', () => {
+      appState.dealerLocation = '';
+      saveState();
+      renderDealers();
+    });
+  }
+
+  function bindDealerLocationSearch() {
+    const combobox = $('#dealerLocationCombobox');
+    const trigger = $('#dealerLocationTrigger');
+    const menu = $('#dealerLocationMenu');
+    const input = $('#dealerLocationSearch');
+    const optionsWrap = $('#dealerLocationOptions');
+    if (!combobox || !trigger || !menu || !input || !optionsWrap) return;
+
+    const closeMenu = () => {
+      combobox.classList.remove('is-open');
+      trigger.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('quick-combobox-open');
+      input.value = '';
+      $$('.dealer-location-options button', optionsWrap).forEach(button => button.hidden = false);
+    };
+    const openMenu = () => {
+      combobox.classList.add('is-open');
+      trigger.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('quick-combobox-open');
+      setTimeout(() => input.focus(), 0);
+    };
+
+    trigger.addEventListener('click', event => {
+      event.stopPropagation();
+      combobox.classList.contains('is-open') ? closeMenu() : openMenu();
+    });
+    combobox.addEventListener('click', event => {
+      if (event.target === combobox && combobox.classList.contains('is-open')) closeMenu();
+    });
+    menu.addEventListener('click', event => event.stopPropagation());
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      $$('.dealer-location-options button', optionsWrap).forEach(button => {
+        button.hidden = q && !button.textContent.toLowerCase().includes(q);
+      });
+    });
+    optionsWrap.addEventListener('click', event => {
+      const option = event.target.closest('[data-location-option]');
+      if (!option) return;
+      appState.dealerLocation = option.dataset.locationOption;
+      document.body.classList.remove('quick-combobox-open');
+      saveState();
+      renderDealers();
+    });
+    document.addEventListener('click', event => {
+      if (!combobox.contains(event.target)) closeMenu();
+    });
+  }
+
+
   function openDealerDashboard(name) {
     appState.dealerName = name;
     appState.filters.q = '';
@@ -1612,10 +1900,32 @@ Mohon informasi mengenai ketersediaan unit saat ini serta persyaratan untuk peng
 
   function renderDealer() {
     const dealer = activeDealer();
-    let dealerCars = cars.filter(car => car.dealer === dealer.name);
     const q = ($('#dealerSearch')?.value || '').trim().toLowerCase();
+    let dealerCars = cars.filter(car => car.dealer === dealer.name);
     if (q) dealerCars = dealerCars.filter(car => [car.title, car.brand, car.model, car.type, car.location].join(' ').toLowerCase().includes(q));
     const view = $('#view-dealer');
+    let dealerSort = null;
+    const filterDealerCars = () => {
+      const keyword = ($('#dealerSearch')?.value || '').trim().toLowerCase();
+      let nextCars = cars.filter(car => car.dealer === dealer.name);
+      if (keyword) nextCars = nextCars.filter(car => [car.title, car.brand, car.model, car.type, car.location].join(' ').toLowerCase().includes(keyword));
+      if (dealerSort) nextCars.sort(dealerSort);
+      return nextCars;
+    };
+    const updateDealerInventory = () => {
+      const nextCars = filterDealerCars();
+      const grid = $('.dealer-grid');
+      const title = $('#dealerInventoryTitle');
+      const empty = $('#dealerEmptyState');
+      if (title) title.textContent = `Menampilkan ${nextCars.length} Mobil Keren untuk Mu`;
+      if (grid) {
+        grid.innerHTML = nextCars.map(carCard).join('');
+        bindCarActions(grid);
+      }
+      if (empty) {
+        empty.innerHTML = !nextCars.length ? `<div class="empty-state"><div><div class="empty-illustration">🚗</div><h3>Unit tidak ditemukan</h3><p>Coba kata kunci lain atau lihat katalog utama.</p></div></div>` : '';
+      }
+    };
     view.innerHTML = `
       <div class="dealer-dashboard">
         <section class="dealer-hero-banner">
@@ -1624,19 +1934,18 @@ Mohon informasi mengenai ketersediaan unit saat ini serta persyaratan untuk peng
             <div class="dealer-profile-card">
               <img src="${dealer.img}" alt="${dealer.name}">
               <div>
-                <div class="dealer-title-row"><h1>${dealer.name}</h1><span class="badge badge-red">Top Dealer</span><span class="badge badge-certified">Terverifikasi GARASI</span></div>
+                <div class="dealer-title-row"><h1>${dealer.name}</h1><span class="badge badge-certified">Terverifikasi GARASI</span></div>
                 <p class="dealer-location">${dealer.location}</p>
                 <p class="dealer-address">SouthCity Hive Unit 11, Jl Raya SouthCity Utara Lot 11, Pd Cabe Udik, Kec. Pamulang, Tangerang Selatan</p>
-                <div class="dealer-stat-row"><span>★ ${dealer.rating} Rating</span><span>${dealer.units} Unit Aktif</span><span>Respon ± 10 menit</span></div>
+                <div class="dealer-stat-row"><span>★ ${dealer.rating} Rating</span><span>${dealer.units} Unit Aktif</span></div>
               </div>
-              <div class="dealer-cta-stack"><a class="btn btn-success" href="https://wa.me/${dealer.phone.replace(/[^0-9]/g,'')}" target="_blank" rel="noreferrer">Hubungi Dealer</a><button class="btn btn-outline" data-nav="catalog">Lihat Semua Mobil</button></div>
             </div>
           </div>
         </section>
         <section class="container dealer-inventory">
           <div class="dealer-toolbar-card">
             <div>
-              <h2>Menampilkan ${dealerCars.length} Mobil Keren untuk Mu</h2>
+              <h2 id="dealerInventoryTitle">Menampilkan ${dealerCars.length} Mobil Keren untuk Mu</h2>
               <p>Unit dari ${dealer.name}, lengkap dengan simulasi kredit, test drive, dan inspeksi.</p>
             </div>
             <div class="dealer-controls">
@@ -1647,13 +1956,13 @@ Mohon informasi mengenai ketersediaan unit saat ini serta persyaratan untuk peng
             </div>
           </div>
           <div class="catalog-grid dealer-grid">${dealerCars.map(carCard).join('')}</div>
-          ${!dealerCars.length ? `<div class="empty-state"><div><div class="empty-illustration">🚗</div><h3>Unit tidak ditemukan</h3><p>Coba kata kunci lain atau lihat katalog utama.</p></div></div>` : ''}
+          <div id="dealerEmptyState">${!dealerCars.length ? `<div class="empty-state"><div><div class="empty-illustration">🚗</div><h3>Unit tidak ditemukan</h3><p>Coba kata kunci lain atau lihat katalog utama.</p></div></div>` : ''}</div>
         </section>
       </div>`;
-    $('#dealerSearch')?.addEventListener('input', () => renderDealer());
-    $('#dealerSortNewest')?.addEventListener('click', () => { dealerCars.sort((a,b)=>b.year-a.year); $('.dealer-grid').innerHTML = dealerCars.map(carCard).join(''); bindCarActions($('.dealer-grid')); });
-    $('#dealerSortLow')?.addEventListener('click', () => { dealerCars.sort((a,b)=>a.loanPrice-b.loanPrice); $('.dealer-grid').innerHTML = dealerCars.map(carCard).join(''); bindCarActions($('.dealer-grid')); });
-    $('#dealerSortHigh')?.addEventListener('click', () => { dealerCars.sort((a,b)=>b.loanPrice-a.loanPrice); $('.dealer-grid').innerHTML = dealerCars.map(carCard).join(''); bindCarActions($('.dealer-grid')); });
+    $('#dealerSearch')?.addEventListener('input', updateDealerInventory);
+    $('#dealerSortNewest')?.addEventListener('click', () => { dealerSort = (a,b)=>b.year-a.year; updateDealerInventory(); });
+    $('#dealerSortLow')?.addEventListener('click', () => { dealerSort = (a,b)=>a.loanPrice-b.loanPrice; updateDealerInventory(); });
+    $('#dealerSortHigh')?.addEventListener('click', () => { dealerSort = (a,b)=>b.loanPrice-a.loanPrice; updateDealerInventory(); });
     bindCarActions(view);
   }
 
