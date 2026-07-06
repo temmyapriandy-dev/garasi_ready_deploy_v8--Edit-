@@ -2174,3 +2174,578 @@ select,.field select,.filter-panel select,.sort-select{appearance:none;-webkit-a
     font-size:15px;
   }
 }
+
+/* Mobile e-commerce fit pass */
+@media (max-width:760px){
+  html,
+  body,
+  .app-shell{
+    max-width:100%;
+    overflow-x:hidden;
+  }
+
+  body{
+    font-size:14px;
+  }
+
+  .container{
+    width:calc(100% - 24px);
+  }
+
+  .header-top{
+    padding:9px 0;
+  }
+
+  .brand-link img{
+    width:112px;
+    margin-top:4px;
+  }
+
+  .icon-button,
+  .mobile-menu{
+    width:38px;
+    height:38px;
+  }
+
+  .searchbar{
+    height:40px;
+    grid-template-columns:38px 1fr 68px;
+  }
+
+  .searchbar input,
+  .searchbar button{
+    font-size:12px;
+  }
+
+  .hero-inner{
+    gap:10px;
+    padding:14px 0 18px;
+  }
+
+  .hero-panel{
+    padding:6px;
+    border-radius:14px;
+    box-shadow:0 10px 28px rgba(16,24,40,.10);
+  }
+
+  .hero-image{
+    border-radius:12px;
+    aspect-ratio:16/8.2;
+  }
+
+  .hero-copy-track{
+    min-height:172px;
+  }
+
+  .hero-copy-slide h1{
+    max-width:100%;
+    font-size:24px;
+    line-height:1.12;
+    letter-spacing:0;
+    margin-bottom:8px;
+  }
+
+  .hero-copy-slide p{
+    max-width:100%;
+    font-size:13px;
+    line-height:1.45;
+  }
+
+  .hero-copy-dots{
+    margin:0 0 10px;
+  }
+
+  .hero-actions{
+    gap:8px;
+    margin-bottom:12px;
+  }
+
+  .hero-actions .btn,
+  .btn-lg{
+    min-height:40px;
+    height:40px;
+    border-radius:12px;
+    font-size:13px;
+    padding-inline:12px;
+  }
+
+  .hero .trust-grid{
+    gap:7px;
+  }
+
+  .trust-card{
+    padding:8px;
+    border-radius:12px;
+  }
+
+  .trust-card strong{
+    font-size:14px;
+  }
+
+  .trust-card span{
+    font-size:10px;
+    line-height:1.25;
+  }
+
+  .hero-search-card{
+    margin-top:6px;
+    padding:12px;
+    border-radius:14px;
+  }
+
+  .quick-card-header{
+    margin-bottom:10px;
+  }
+
+  .quick-card-header strong{
+    font-size:15px;
+  }
+
+  .quick-card-header span:not(.badge){
+    font-size:11px;
+  }
+
+  .quick-card-header .badge{
+    display:none;
+  }
+
+  .quick-fields--four{
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+  }
+
+  .quick-combobox__trigger,
+  .hero-search-card--expanded .field select{
+    min-height:42px;
+    border-radius:12px;
+    padding-left:11px;
+    font-size:12px;
+  }
+
+  .quick-combobox__trigger b{
+    width:24px;
+    height:24px;
+    flex-basis:24px;
+  }
+
+  .quick-cta{
+    grid-template-columns:1fr;
+    gap:8px;
+    margin-top:10px;
+  }
+
+  .quick-cta .notice{
+    min-height:0;
+    padding:8px 10px;
+    font-size:11px;
+    line-height:1.35;
+  }
+
+  .quick-cta .btn{
+    width:100%;
+    height:42px;
+    min-width:0;
+    border-radius:12px;
+    font-size:13px;
+  }
+
+  .section{
+    padding:26px 0;
+  }
+
+  .section-head{
+    margin-bottom:14px;
+  }
+
+  .section-title{
+    font-size:22px;
+    line-height:1.18;
+    letter-spacing:0;
+  }
+
+  .section-subtitle{
+    font-size:13px;
+    line-height:1.45;
+  }
+
+  .cards-grid,
+  .articles-grid,
+  .steps-grid,
+  .dealer-card-grid{
+    gap:10px;
+  }
+
+  .car-card{
+    border-radius:14px;
+  }
+
+  .car-card__image{
+    height:150px;
+  }
+
+  .car-card__body{
+    padding:10px;
+  }
+
+  .card-actions{
+    gap:6px;
+  }
+
+  .step-card{
+    min-height:132px;
+    padding:14px 12px;
+    border-radius:14px;
+  }
+
+  .step-num{
+    width:24px;
+    height:24px;
+    left:10px;
+    top:10px;
+    font-size:12px;
+  }
+
+  .step-icon{
+    width:48px;
+    height:48px;
+    margin:16px auto 8px;
+  }
+
+  .step-icon img{
+    width:44px;
+    height:44px;
+  }
+
+  .step-card h3{
+    font-size:15px;
+    margin-bottom:4px;
+  }
+
+  .step-card p{
+    font-size:12px;
+    line-height:1.35;
+  }
+
+  .about-card,
+  .booking-panel,
+  .flow-panel,
+  .account-panel,
+  .compare-panel{
+    min-width:0;
+    padding:16px;
+    border-radius:18px;
+  }
+
+  .about-media img{
+    height:210px;
+  }
+
+  .about-media{
+    order:-1;
+  }
+}
+
+@media (max-width:760px){
+  .catalog-layout .filter-panel,
+  .filter-panel{
+    top:72px;
+    bottom:auto;
+    height:calc(100dvh - 72px);
+    max-height:none;
+    border-radius:20px 20px 0 0;
+  }
+
+  .filter-head{
+    padding:12px 14px;
+  }
+
+  .filter-head h2{
+    font-size:16px;
+  }
+
+  .filter-head p{
+    font-size:11px;
+  }
+
+  .filter-scroll{
+    max-height:none;
+    flex:1 1 auto;
+    min-height:0;
+    padding-bottom:8px;
+    overscroll-behavior:contain;
+  }
+
+  .filter-panel .field,
+  .filter-panel .filter-section,
+  .filter-panel .quick-combobox-field{
+    margin-left:12px;
+    margin-right:12px;
+  }
+
+  .filter-panel .quick-combobox__trigger,
+  .filter-panel .range-fields input,
+  .filter-panel .range-fields select,
+  .filter-panel input,
+  .filter-panel select{
+    min-height:40px;
+    height:40px;
+    border-radius:12px;
+    font-size:12px;
+  }
+
+  .filter-label,
+  .filter-panel .field label{
+    font-size:12px;
+  }
+
+  .filter-section{
+    padding-top:12px;
+    margin-top:12px;
+  }
+
+  .filter-checkbox-list label{
+    font-size:12px;
+  }
+
+  .filter-actions{
+    flex:0 0 auto;
+    padding:10px 12px max(10px, env(safe-area-inset-bottom));
+  }
+
+  .filter-actions .btn{
+    min-height:40px;
+    border-radius:12px;
+    font-size:13px;
+  }
+
+  .quick-combobox__menu,
+  .filter-panel .quick-combobox__menu,
+  .dealer-location-menu{
+    top:72px;
+    bottom:auto;
+    max-height:calc(100dvh - 84px);
+    border-radius:20px;
+  }
+
+  .quick-combobox__search,
+  .dealer-location-menu input{
+    height:42px;
+    border-radius:12px;
+    font-size:14px;
+  }
+
+  .quick-combobox__options,
+  .filter-panel .quick-combobox__options,
+  .dealer-location-options{
+    max-height:calc(100dvh - 154px);
+  }
+
+  .quick-combobox__options button,
+  .dealer-location-options button{
+    min-height:42px;
+    border-radius:12px;
+    font-size:14px;
+  }
+}
+
+@media (max-width:760px){
+  .detail-layout,
+  .split-page,
+  .application-page,
+  .testdrive-page{
+    min-width:0;
+    overflow-x:hidden;
+  }
+
+  .finance-card>.detail-actions{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .finance-card>.detail-actions .btn{
+    min-width:0;
+    white-space:normal;
+  }
+
+  .finance-card>.detail-actions .btn-whatsapp-unit,
+  .finance-card>.detail-actions [data-action="compare"]{
+    grid-column:1/-1;
+  }
+
+  .loan-body h3,
+  #applicationStepContent h2{
+    font-size:16px;
+    line-height:1.25;
+  }
+
+  .tenor-option{
+    display:grid;
+    grid-template-columns:18px minmax(0,1fr);
+    align-items:center;
+    gap:9px;
+    padding:10px;
+    border-radius:12px;
+  }
+
+  .tenor-option input[type="radio"]{
+    appearance:auto;
+    -webkit-appearance:radio;
+    width:16px;
+    height:16px;
+    min-width:16px;
+    min-height:16px;
+    margin:0;
+    accent-color:var(--red);
+  }
+
+  .tenor-option strong,
+  .tenor-option small{
+    display:block;
+    min-width:0;
+    overflow-wrap:anywhere;
+  }
+
+  .application-page{
+    padding:14px 0 38px;
+  }
+
+  .application-page .car-summary{
+    padding:12px;
+    border-radius:16px;
+  }
+
+  .application-page .car-summary img{
+    height:150px;
+    border-radius:12px;
+  }
+
+  .car-summary h2{
+    font-size:16px;
+    line-height:1.25;
+  }
+
+  .summary-list{
+    gap:7px;
+    font-size:12px;
+  }
+
+  .summary-list div{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:2px;
+  }
+
+  .stepper-v2{
+    margin-bottom:16px;
+    padding:6px 0 0;
+  }
+
+  .stepper-v2 .stepper-dot{
+    width:30px;
+    height:30px;
+    border-width:4px;
+    margin-bottom:5px;
+    font-size:12px;
+  }
+
+  .stepper-v2 .stepper-track,
+  .stepper-v2 .stepper-progress{
+    top:21px;
+  }
+
+  .stepper-v2 .stepper-item{
+    padding:0 4px;
+  }
+
+  .stepper-v2 .stepper-item div:not(.stepper-dot){
+    font-size:11px;
+    line-height:1.2;
+  }
+
+  .stepper-v2 .stepper-item small{
+    font-size:9px;
+    line-height:1.2;
+  }
+
+  .form-grid{
+    gap:11px;
+  }
+
+  .field input,
+  .field select,
+  .field textarea,
+  .input-group input{
+    min-height:40px;
+    font-size:13px;
+  }
+
+  .input-group{
+    grid-template-columns:42px minmax(0,1fr);
+  }
+
+  .input-prefix{
+    font-size:12px;
+  }
+
+  .review-block{
+    border-radius:14px;
+    width:100%;
+    max-width:100%;
+  }
+
+  .review-title{
+    padding:10px 12px;
+    font-size:13px;
+  }
+
+  .review-row{
+    grid-template-columns:1fr;
+    gap:3px;
+    padding:10px 12px;
+    font-size:12px;
+  }
+
+  .review-row b,
+  .review-row span{
+    min-width:0;
+    overflow-wrap:anywhere;
+  }
+
+  .terms-check{
+    gap:8px;
+    font-size:12px;
+    line-height:1.35;
+  }
+
+  .terms-check input{
+    width:16px;
+    height:16px;
+    min-width:16px;
+    accent-color:var(--red);
+  }
+
+  .terms-link{
+    color:var(--red);
+  }
+
+  .flow-actions{
+    gap:8px;
+    margin-top:16px;
+  }
+
+  .flow-actions .btn{
+    min-width:0;
+    height:40px;
+    min-height:40px;
+    border-radius:12px;
+    font-size:13px;
+    padding-inline:10px;
+  }
+
+  .back-to-top{
+    right:12px;
+    bottom:74px;
+    width:42px;
+    height:42px;
+    z-index:75;
+  }
+}
