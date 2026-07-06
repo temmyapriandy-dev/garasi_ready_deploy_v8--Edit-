@@ -911,12 +911,26 @@
     $('#listView').addEventListener('click', () => { appState.catalogView = 'list'; renderCatalog(); });
     bindQuickComboboxes(view);
     bindRangeControls(view);
+    bindFilterSheetFocus(view);
     $$('[data-remove-filter]', view).forEach(button => button.addEventListener('click', () => {
       appState.filters[button.dataset.removeFilter] = ['kmRanges', 'monthlyRanges', 'tdpRanges'].includes(button.dataset.removeFilter) ? [] : '';
       saveState();
       renderCatalog();
     }));
     bindCarActions(view);
+  }
+
+  function bindFilterSheetFocus(root = document) {
+    const panel = $('#filterPanel', root);
+    if (!panel) return;
+    $$('input, select, textarea, button', panel).forEach(control => {
+      control.addEventListener('focus', () => {
+        if (!window.matchMedia('(max-width: 760px)').matches || !panel.classList.contains('is-open')) return;
+        setTimeout(() => {
+          control.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'smooth' });
+        }, 120);
+      });
+    });
   }
 
   function applyFilters() {
