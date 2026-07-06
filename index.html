@@ -49,7 +49,7 @@
           <a href="#catalog" data-nav="catalog" data-preset="new">Mobil Baru</a>
           <a href="#account" data-nav="account" data-account-tab="favorites">Mobil Favorit</a>
           <a href="#compare" data-nav="compare">Bandingkan Mobil</a>
-          <a href="#home" data-scroll-target="articles">Artikel</a>
+          <a href="#articles" data-nav="articles">Artikel</a>
           <a href="#dealers" data-nav="dealers">Dealer Rekanan</a>
           <a href="#home" data-scroll-target="about">Tentang Kami</a>
         </nav>
@@ -83,6 +83,10 @@
       <section id="view-dealer" class="view" data-view="dealer"></section>
       <section id="view-compare" class="view" data-view="compare"></section>
       <section id="view-account" class="view" data-view="account"></section>
+      <section id="view-terms" class="view" data-view="terms"></section>
+      <section id="view-privacy" class="view" data-view="privacy"></section>
+      <section id="view-articles" class="view" data-view="articles"></section>
+      <section id="view-article" class="view" data-view="article"></section>
     </main>
 
     <section class="compare-dock hidden" id="compareDock" aria-live="polite"></section>
@@ -91,7 +95,7 @@
       <div class="container footer-grid">
         <div class="footer-brand">
           <img src="assets/img/logo-garasi-white.png" alt="GARASI" />
-          <p><strong>GARASI</strong> merupakan marketplace mobil bekas terintegrasi dari <strong>Sinarmas Multifinance</strong> dengan layanan pencarian unit, inspeksi, test drive, simulasi kredit, dan pengajuan pembiayaan.</p>
+          <p class="footer-description"><strong>GARASI</strong> merupakan platform marketplace mobil terintegrasi dari Sinarmas Multifinance dengan layanan utama pencarian unit berkualitas dan pembiayaan instan, yang dapat diakses secara daring atau dengan mengunjungi jaringan dealer rekanan terdekat kami.</p>
         </div>
         <div>
           <h3>Jelajahi</h3>
@@ -104,15 +108,17 @@
           <h3>Tentang Kami</h3>
           <a href="#home" data-scroll-target="about">Tentang GARASI</a>
           <a href="#home" data-scroll-target="howto">Cara Beli Mobil</a>
-          <a href="#home" data-scroll-target="articles">Artikel Otomotif</a>
+          <a href="#articles" data-nav="articles">Artikel Otomotif</a>
           <a href="#dealers" data-nav="dealers">Dealer Rekanan</a>
+          <a href="#terms" data-nav="terms">Syarat &amp; Ketentuan</a>
+          <a href="#privacy" data-nav="privacy">Kebijakan Privasi</a>
         </div>
         <div>
           <h3>Hubungi Kami</h3>
-          <p>✉ simasfin@gmail.co.id</p>
-          <p>☎ 021-3190 2888</p>
-          <p>⌖ Jl. Lombok No. 71, Menteng, Jakarta Pusat 10350</p>
-          <a class="whatsapp-cta" href="https://wa.me/628127319827" target="_blank" rel="noreferrer">💬 Tanya Kami</a>
+          <p class="footer-contact-item"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M4 5H20C20.55 5 21 5.45 21 6V18C21 18.55 20.55 19 20 19H4C3.45 19 3 18.55 3 18V6C3 5.45 3.45 5 4 5Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 6.5L12 12L21 6.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>simasfin@gmail.co.id</span></p>
+          <p class="footer-contact-item"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M15.6005 14.5221C13.2055 17.0421 7.09652 10.9881 9.50052 8.45811C10.9685 6.91311 9.31052 5.14811 8.39252 3.84911C6.66952 1.41411 2.88852 4.77611 3.00252 6.91511C3.36552 13.6611 10.6625 21.6551 17.7285 20.9571C19.9385 20.7391 22.4785 16.7471 19.9435 15.2881C18.6755 14.5581 16.9345 13.1181 15.6005 14.5211" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>021-3190 2888</span></p>
+          <p class="footer-contact-item"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M16 10C16 7.79 14.21 6 12 6C9.79 6 8 7.79 8 10C8 12.21 9.79 14 12 14C14.21 14 16 12.21 16 10ZM10 10C10 8.9 10.9 8 12 8C13.1 8 14 8.9 14 10C14 11.1 13.1 12 12 12C10.9 12 10 11.1 10 10Z" fill="white"/><path d="M11.4201 21.8102C11.5901 21.9302 11.8001 22.0002 12.0001 22.0002C12.2001 22.0002 12.4101 21.9402 12.5801 21.8102C12.8801 21.5902 20.0301 16.4402 20.0001 9.99023C20.0001 5.58023 16.4101 1.99023 12.0001 1.99023C7.59009 1.99023 4.00009 5.58023 4.00009 9.99023C3.97009 16.4302 11.1201 21.5902 11.4201 21.8102ZM12.0001 4.00023C15.3101 4.00023 18.0001 6.69023 18.0001 10.0002C18.0201 14.4402 13.6101 18.4302 12.0001 19.7402C10.3901 18.4302 5.98009 14.4502 6.00009 10.0002C6.00009 6.69023 8.69009 4.00023 12.0001 4.00023Z" fill="white"/></svg><span>Jl. Lombok No. 71, Menteng, Jakarta Pusat 10350</span></p>
+          <a class="whatsapp-cta" href="https://wa.me/628127319827" target="_blank" rel="noreferrer"><svg width="58" height="59" viewBox="0 0 58 59" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_2508_31048)"><path d="M1.23336 29.1484C1.232 34.1055 2.51525 38.9458 4.95533 43.2121L1 57.7887L15.7791 53.8774C19.8669 56.1234 24.4468 57.3004 29.101 57.3007H29.1132C44.4776 57.3007 56.9845 44.6814 56.9911 29.1705C56.994 21.6544 54.0967 14.5868 48.8328 9.26947C43.5697 3.95261 36.5701 1.02296 29.1121 1.01953C13.746 1.01953 1.23993 13.6382 1.23359 29.1484" fill="url(#paint0_linear_2508_31048)"/><path d="M0.242422 29.1378C0.240836 34.2733 1.57008 39.2867 4.09716 43.7057L0 58.8049L15.3091 54.7534C19.5272 57.0747 24.2764 58.2986 29.109 58.3005H29.1214C45.037 58.3005 57.9932 45.2272 58 29.1611C58.0027 21.3749 55.0012 14.0532 49.5492 8.5454C44.0965 3.03827 36.8465 0.00320155 29.1214 0C13.2032 0 0.248766 13.0715 0.242422 29.1378ZM9.35952 42.9447L8.78791 42.0288C6.38498 38.1723 5.11669 33.7158 5.1185 29.1396C5.12348 15.7857 15.8906 4.92124 29.1305 4.92124C35.5422 4.92398 41.5679 7.44681 46.1 12.0241C50.632 16.6019 53.1257 22.6871 53.1241 29.1593C53.1183 42.5132 42.3509 53.379 29.1214 53.379H29.1119C24.8043 53.3767 20.5796 52.2091 16.8952 50.0025L16.0184 49.4777L6.93372 51.8818L9.35952 42.9447Z" fill="url(#paint1_linear_2508_31048)"/><path d="M21.9093 16.9551C21.3687 15.7424 20.7998 15.7179 20.2858 15.6966C19.8648 15.6783 19.3836 15.6797 18.9028 15.6797C18.4216 15.6797 17.6397 15.8624 16.9788 16.5908C16.3173 17.3198 14.4531 19.0816 14.4531 22.6648C14.4531 26.248 17.0389 29.7112 17.3993 30.1976C17.7603 30.6831 22.3912 38.2717 29.7255 41.191C35.8209 43.6171 37.0613 43.1346 38.3842 43.0129C39.7074 42.8917 42.6536 41.2516 43.2547 39.5509C43.8562 37.8504 43.8562 36.3928 43.6758 36.0882C43.4955 35.7848 43.0143 35.6025 42.2927 35.2384C41.5711 34.8744 38.0233 33.1122 37.362 32.8691C36.7004 32.6262 36.2194 32.505 35.7382 33.2343C35.257 33.9624 33.8752 35.6025 33.454 36.0882C33.0333 36.5751 32.6121 36.6357 31.8907 36.2714C31.1687 35.906 28.8448 35.1378 26.0878 32.6568C23.9427 30.7263 22.4945 28.3423 22.0736 27.613C21.6526 26.8849 22.0285 26.4902 22.3903 26.1273C22.7145 25.801 23.1121 25.2768 23.4733 24.8517C23.833 24.4263 23.9531 24.1229 24.1937 23.6372C24.4346 23.151 24.314 22.7256 24.1339 22.3613C23.9531 21.9971 22.5509 18.3951 21.9093 16.9551Z" fill="white"/></g><defs><linearGradient id="paint0_linear_2508_31048" x1="28.9955" y1="57.7887" x2="28.9955" y2="1.01953" gradientUnits="userSpaceOnUse"><stop stop-color="#1FAF38"/><stop offset="1" stop-color="#60D669"/></linearGradient><linearGradient id="paint1_linear_2508_31048" x1="29" y1="58.8049" x2="29" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#F9F9F9"/><stop offset="1" stop-color="white"/></linearGradient><clipPath id="clip0_2508_31048"><rect width="58" height="59" fill="white"/></clipPath></defs></svg><span>Tanya Kami</span></a>
         </div>
       </div>
     </footer>
