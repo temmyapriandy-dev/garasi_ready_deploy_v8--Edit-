@@ -763,6 +763,33 @@
   }
 
   function bindQuickComboboxes(root = document) {
+    const updateMobileMenuViewport = combo => {
+      if (!combo || !window.matchMedia('(max-width: 760px)').matches) return;
+      const menu = $('.quick-combobox__menu', combo);
+      if (!menu) return;
+      const viewport = window.visualViewport;
+      const viewportHeight = viewport?.height || window.innerHeight;
+      const viewportTop = viewport?.offsetTop || 0;
+      const maxHeight = Math.max(220, Math.min(360, viewportHeight - 72));
+      const top = Math.max(12, viewportTop + viewportHeight - maxHeight - 12);
+      menu.style.setProperty('--mobile-combobox-top', `${top}px`);
+      menu.style.setProperty('--mobile-combobox-max-height', `${maxHeight}px`);
+    };
+
+    const updateEmptyState = (combo, options) => {
+      const menu = $('.quick-combobox__menu', combo);
+      if (!menu) return;
+      const hasVisibleOption = options.some(option => !option.hidden);
+      let empty = $('.quick-combobox__empty', menu);
+      if (!empty) {
+        empty = document.createElement('div');
+        empty.className = 'quick-combobox__empty';
+        empty.textContent = 'Tidak ada hasil ditemukan';
+        $('.quick-combobox__options', menu)?.appendChild(empty);
+      }
+      empty.hidden = hasVisibleOption;
+    };
+
     $$('.quick-combobox', root).forEach(combo => {
       const trigger = $('.quick-combobox__trigger', combo);
       const hidden = $(`#${combo.dataset.quickCombobox}`, root);
@@ -781,7 +808,15 @@
           }
         });
         document.body.classList.toggle('quick-combobox-open', isOpen);
-        if (isOpen && search) setTimeout(() => search.focus(), 0);
+        if (isOpen) {
+          updateEmptyState(combo, options);
+          updateMobileMenuViewport(combo);
+        }
+        if (isOpen && search) setTimeout(() => {
+          search.focus();
+          updateMobileMenuViewport(combo);
+        }, 0);
+        if (isOpen) setTimeout(() => updateMobileMenuViewport(combo), 240);
       });
 
       combo.addEventListener('click', event => {
@@ -796,6 +831,8 @@
         options.forEach(option => {
           option.hidden = q && !option.textContent.toLowerCase().includes(q);
         });
+        updateEmptyState(combo, options);
+        updateMobileMenuViewport(combo);
       });
 
       options.forEach(option => option.addEventListener('click', event => {
@@ -809,6 +846,7 @@
         if (search) {
           search.value = '';
           options.forEach(item => item.hidden = false);
+          updateEmptyState(combo, options);
         }
       }));
     });
@@ -2253,19 +2291,49 @@ Mohon informasi mengenai ketersediaan unit saat ini serta persyaratan untuk peng
     const input = $('#dealerLocationSearch');
     const optionsWrap = $('#dealerLocationOptions');
     if (!combobox || !trigger || !menu || !input || !optionsWrap) return;
+    const options = $$('.dealer-location-options button', optionsWrap);
+
+    const updateMobileMenuViewport = () => {
+      if (!window.matchMedia('(max-width: 760px)').matches) return;
+      const viewport = window.visualViewport;
+      const viewportHeight = viewport?.height || window.innerHeight;
+      const viewportTop = viewport?.offsetTop || 0;
+      const maxHeight = Math.max(220, Math.min(360, viewportHeight - 72));
+      const top = Math.max(12, viewportTop + viewportHeight - maxHeight - 12);
+      menu.style.setProperty('--mobile-combobox-top', `${top}px`);
+      menu.style.setProperty('--mobile-combobox-max-height', `${maxHeight}px`);
+    };
+    const updateEmptyState = () => {
+      const hasVisibleOption = options.some(option => !option.hidden);
+      let empty = $('.quick-combobox__empty', optionsWrap);
+      if (!empty) {
+        empty = document.createElement('div');
+        empty.className = 'quick-combobox__empty';
+        empty.textContent = 'Tidak ada hasil ditemukan';
+        optionsWrap.appendChild(empty);
+      }
+      empty.hidden = hasVisibleOption;
+    };
 
     const closeMenu = () => {
       combobox.classList.remove('is-open');
       trigger.setAttribute('aria-expanded', 'false');
       document.body.classList.remove('quick-combobox-open');
       input.value = '';
-      $$('.dealer-location-options button', optionsWrap).forEach(button => button.hidden = false);
+      options.forEach(button => button.hidden = false);
+      updateEmptyState();
     };
     const openMenu = () => {
       combobox.classList.add('is-open');
       trigger.setAttribute('aria-expanded', 'true');
       document.body.classList.add('quick-combobox-open');
-      setTimeout(() => input.focus(), 0);
+      updateEmptyState();
+      updateMobileMenuViewport();
+      setTimeout(() => {
+        input.focus();
+        updateMobileMenuViewport();
+      }, 0);
+      setTimeout(updateMobileMenuViewport, 240);
     };
 
     trigger.addEventListener('click', event => {
@@ -2278,9 +2346,11 @@ Mohon informasi mengenai ketersediaan unit saat ini serta persyaratan untuk peng
     menu.addEventListener('click', event => event.stopPropagation());
     input.addEventListener('input', () => {
       const q = input.value.trim().toLowerCase();
-      $$('.dealer-location-options button', optionsWrap).forEach(button => {
+      options.forEach(button => {
         button.hidden = q && !button.textContent.toLowerCase().includes(q);
       });
+      updateEmptyState();
+      updateMobileMenuViewport();
     });
     optionsWrap.addEventListener('click', event => {
       const option = event.target.closest('[data-location-option]');
